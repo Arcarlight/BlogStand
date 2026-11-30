@@ -431,3 +431,10 @@
   cat = "pkmnflya"
   date = "2026-11-19"
   desc = "是情侣围巾！"
+
+[[items]]
+  title = "小红帽"
+  file = "Akazukin_Oasilia.png"
+  cat = "pkmnflya"
+  date = "2026-11-30"
+  desc = "因为欧亚西莉亚的触角太长不好画套头的样子，只好折中了..."
