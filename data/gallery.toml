@@ -438,3 +438,17 @@
   cat = "pkmnflya"
   date = "2026-11-30"
   desc = "因为欧亚西莉亚的触角太长不好画套头的样子，只好折中了..."
+
+[[items]]
+  title = "守护"
+  file = "Oasilia_with_bagon.PNG"
+  cat = "pkmnflya"
+  date = "2026-12-05"
+  desc = "安心前去飞翔的梦境里吧"
+
+[[items]]
+  title = "由克希"
+  file = "Uxiesann.PNG"
+  cat = "pkmn"
+  date = "2026-12-05"
+  desc = "萌萌的知识之神"
