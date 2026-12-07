@@ -1,7 +1,7 @@
 {{- /* 博客左栏：头像 / 日历 / 分类 / 以前的记事 / 最近更新 / 搜索 / 链接 / 皮肤页脚
        blog 这个参数决定这一栏属于哪个博客（真博客 hoshi，假博客各自 id）。 */ -}}
 {{- $blog := .Params.blog | default "hoshi" -}}
-{{- $all := where site.RegularPages "Params.blog" $blog -}}
+{{- $all := partial "filoblog-blogpages.html" $blog -}}
 {{- $entries := where $all "Params.noFeed" "!=" true -}}
 {{- $ym := .Params.ym -}}
 {{- if not $ym -}}

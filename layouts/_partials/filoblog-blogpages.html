@@ -1,0 +1,9 @@
+{{- /* 取某个博客下的全部页面。
+       主键是 params.blog；但小记这一路可能没写 blog（2026-12 之前的编辑器不写），
+       所以对 hoshi 再并上 note:true 的页，免得「写了却不出现在流里」。 */ -}}
+{{- $id := . -}}
+{{- $pages := where site.RegularPages "Params.blog" $id -}}
+{{- if eq $id "hoshi" -}}
+  {{- $pages = union $pages (where site.RegularPages "Params.note" true) -}}
+{{- end -}}
+{{- return $pages -}}

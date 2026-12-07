@@ -22,7 +22,7 @@
         {{ $items = $items | append (dict "d" $e.d "blog" $b.name "id" $b.id "t" $e.t "u" (printf "filoblog/%s/#%s" $b.id $e.d | relURL)) }}
       {{ end }}
     {{ end }}
-    {{ $hoshi := where site.RegularPages "Params.blog" "hoshi" }}
+    {{ $hoshi := partial "filoblog-blogpages.html" "hoshi" }}
     {{ $hoshi = where $hoshi "Params.noFeed" "!=" true }}
     {{ range first 3 (partial "filoblog-sorted.html" $hoshi) }}
       {{ $dd := .Date }}{{ with .Params.d }}{{ $dd = time . }}{{ end }}

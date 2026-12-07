@@ -2,7 +2,7 @@
 {{ $ym := .Params.ym }}
 {{ $blog := .Params.blog | default "hoshi" }}
 {{ $pages := slice }}
-{{ range where site.RegularPages "Params.blog" $blog }}
+{{ range partial "filoblog-blogpages.html" $blog }}
   {{ if ne .Params.noFeed true }}
     {{ $dd := .Date }}{{ with .Params.d }}{{ $dd = time . }}{{ end }}
     {{ if eq ($dd.Format "200601") $ym }}{{ $pages = $pages | append . }}{{ end }}

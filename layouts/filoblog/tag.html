@@ -2,7 +2,7 @@
 {{ $tag := .Params.tag }}
 {{ $blog := .Params.blog | default "hoshi" }}
 {{ $hit := slice }}
-{{ range where site.RegularPages "Params.blog" $blog }}
+{{ range partial "filoblog-blogpages.html" $blog }}
   {{ if and (ne .Params.noFeed true) (in (.Params.tags | default slice) $tag) }}{{ $hit = $hit | append . }}{{ end }}
 {{ end }}
 {{ range partial "filoblog-sorted.html" $hit }}{{ partial "filoblog-entry.html" . }}{{ end }}

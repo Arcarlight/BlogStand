@@ -1,5 +1,5 @@
 {{ define "main" }}
-{{ $pages := where site.RegularPages "Params.blog" "hoshi" }}
+{{ $pages := partial "filoblog-blogpages.html" "hoshi" }}
 {{ $pages = where $pages "Params.noFeed" "!=" true }}
 {{ $p := .Paginate (partial "filoblog-sorted.html" $pages) 8 }}
 {{ range $p.Pages }}{{ partial "filoblog-entry.html" . }}{{ end }}

@@ -438,7 +438,7 @@ async function buildTree() {
   tree.push({ group: '日记', kind: 'content', files: niki });
 
   // 小记（子站 /filoblog/ 里的碎碎念）：一天一条，标题可留空
-  const notes = (await listDir('content/filoblog/notes')).filter(isMd).sort().reverse();
+  const notes = (await listDir('content/filoblog/hoshi/notes')).filter(isMd).sort().reverse();
   tree.push({ group: '小记', kind: 'content', files: notes });
 
   tree.push({ group: '站点设置', kind: 'config', files: ['hugo.toml'] });
@@ -2619,12 +2619,13 @@ async function handle(req, res, url) {
     } else if (kind === 'note') {
       // 小记：进子站 /filoblog/，不进主站任何列表。标题可空 —— 不写 title 时
       // 子站那一栏就不出标题行，日期条下面直接是正文。
-      rel = `content/filoblog/notes/${clean}.md`;
+      rel = `content/filoblog/hoshi/notes/${clean}.md`;
       const t = String(title || '').trim().replace(/"/g, '\\"');
       body = '---\n'
         + (t ? `title: "${t}"\n` : '')
         + `date: ${String(date || todayLocal()).slice(0, 10)}T${nowLocalIso().slice(11)}\n`
         + 'tags: ["碎碎念"]\n'
+        + 'blog: hoshi\n'
         + 'note: true\n'
         + `draft: ${draftFlag}\n`
         + '---\n\n在这里写小记。\n';

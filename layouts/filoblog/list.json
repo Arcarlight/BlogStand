@@ -1,5 +1,5 @@
 {{- /* /filoblog/hoshi/index.json —— 站内搜索用的索引，点搜索框时才下载 */ -}}
-{{- $pages := where site.RegularPages "Params.blog" "hoshi" -}}
+{{- $pages := partial "filoblog-blogpages.html" "hoshi" -}}
 {{- $pages = where $pages "Params.noFeed" "!=" true -}}
 {{- $out := slice -}}
 {{- range partial "filoblog-sorted.html" $pages -}}
