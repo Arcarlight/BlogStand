@@ -452,3 +452,10 @@
   cat = "pkmn"
   date = "2026-12-05"
   desc = "萌萌的知识之神"
+
+[[items]]
+  title = "星虹巢第三章头图"
+  file = "Nijiboshisou_03.png"
+  cat = "websiteuse"
+  date = "2026-12-08"
+  desc = "恭喜恭喜～～"
