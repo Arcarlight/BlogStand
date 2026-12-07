@@ -3,6 +3,6 @@
 {{ $sec := site.GetPage "section" "filoblog" }}
 {{ $pages := where $sec.RegularPages "Params.ym" $ym }}
 {{ $pages = where $pages "Params.kind" "day" }}
-{{ range sort $pages "Params.d" "desc" }}{{ partial "filoblog-entry.html" . }}{{ end }}
+{{ range partial "filoblog-sorted.html" $pages }}{{ partial "filoblog-entry.html" . }}{{ end }}
 <div class="pager roam"><a href="{{ "filoblog/" | relURL }}">返回日记站</a></div>
 {{ end }}

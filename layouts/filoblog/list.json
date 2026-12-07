@@ -1,0 +1,14 @@
+{{- /* /filoblog/index.json —— 站内搜索用的索引，点搜索框时才下载 */ -}}
+{{- $pages := partial "filoblog-sorted.html" (where .RegularPages "Params.noFeed" "!=" true) -}}
+{{- $out := slice -}}
+{{- range $pages -}}
+  {{- $d := .Date -}}
+  {{- with .Params.d }}{{ $d = time . }}{{ end -}}
+  {{- $out = $out | append (dict
+        "d" ($d.Format "2006-01-02")
+        "t" .Title
+        "g" (delimit (.Params.tags | default slice) " ")
+        "u" .Permalink
+        "x" (replaceRE "\\s+" " " (truncate 480 "" (.Content | plainify)))) -}}
+{{- end -}}
+{{- $out | jsonify -}}

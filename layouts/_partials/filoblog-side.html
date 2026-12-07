@@ -77,10 +77,17 @@
 
     <div class="mn-ttl">最近更新</div>
     <div class="mn-body recent">
-      {{- range first 5 (sort $entries "Params.d" "desc") }}
+      {{- range first 5 (partial "filoblog-sorted.html" $entries) }}
       {{ $dd := time .Params.d }}
       <div class="recent-item"><a href="{{ .RelPermalink }}">{{ with .Title }}{{ . }}{{ else }}{{ $dd.Format "1月2日" }}的日记{{ end }}</a><span class="recent-date">{{ $dd.Format "2006-01-02" }}</span></div>
       {{- end }}
+    </div>
+
+    <div class="mn-ttl">搜索</div>
+    <div class="mn-body search">
+      <input type="text" id="fbq" class="txtfld" autocomplete="off">
+      <button type="button">搜索</button>
+      <div id="fbr" class="fb-results"></div>
     </div>
 
     <div class="mn-ttl">链接</div>

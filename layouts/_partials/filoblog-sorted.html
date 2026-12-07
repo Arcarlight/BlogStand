@@ -1,0 +1,12 @@
+{{- /* 把一页集合按日期倒序排好返回。
+      适配器造的页没有 .Date（Hugo 的 AddPage 不吃日期），日期放在 params.d；
+      小记这类真页面用 front matter 的 date。两个都认。 */ -}}
+{{- $list := slice -}}
+{{- range . -}}
+  {{- $d := .Date -}}
+  {{- with .Params.d }}{{ $d = time . }}{{ end -}}
+  {{- $list = $list | append (dict "k" ($d.Format "2006-01-02T15:04:05") "p" .) -}}
+{{- end -}}
+{{- $pages := slice -}}
+{{- range sort $list "k" "desc" -}}{{- $pages = $pages | append .p -}}{{- end -}}
+{{- return $pages -}}

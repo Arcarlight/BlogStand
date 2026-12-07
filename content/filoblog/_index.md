@@ -5,4 +5,5 @@ title: "星虹巢日记站"
 build:
   list: false
   render: true
+outputs: ["HTML", "JSON"]
 ---

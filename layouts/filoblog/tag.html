@@ -4,6 +4,6 @@
 {{ $pages := where $sec.RegularPages "Params.noFeed" "!=" true }}
 {{ $hit := slice }}
 {{ range $pages }}{{ if in .Params.tags $tag }}{{ $hit = $hit | append . }}{{ end }}{{ end }}
-{{ range sort $hit "Params.d" "desc" }}{{ partial "filoblog-entry.html" . }}{{ end }}
+{{ range partial "filoblog-sorted.html" $hit }}{{ partial "filoblog-entry.html" . }}{{ end }}
 <div class="pager roam"><a href="{{ "filoblog/" | relURL }}">返回日记站</a></div>
 {{ end }}
