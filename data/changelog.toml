@@ -125,3 +125,23 @@
   date = "2026-10-23"
   title = "为鱼拓站添加了音乐页面。"
   url = "/gallery/music/"
+
+[[items]]
+  date = "2026-12-08"
+  title = "大幅更新了网站。"
+
+[[items]]
+  date = "2026-12-08"
+  title = "更新了网站的头图，这是第三版！！"
+  indent = true
+
+[[items]]
+  date = "2026-12-08"
+  title = "添加了更加方便阅读日记等的简易阅读版！"
+  url = "https://arcarlight.github.io/BlogStand/filoblog/hoshi/"
+  indent = true
+
+[[items]]
+  date = "2026-12-08"
+  title = "去除了无用的“给我写信”按钮，更替为了点击拍手的按钮。"
+  indent = true
