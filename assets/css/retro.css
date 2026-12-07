@@ -3130,3 +3130,21 @@ body.res-lb-open { overflow: hidden; }
   white-space: nowrap;
 }
 .fb-note-mark:hover { color: #e05a72; border-bottom-style: solid; }
+
+/* ---------- 拍手按钮 ---------- */
+button.action-btn {
+  font-family: inherit;
+  cursor: pointer;
+  line-height: 1.5;
+}
+button.action-btn .clap-n {
+  margin-left: 5px;
+  font-weight: bold;
+  color: #8a5a12;
+}
+button.action-btn.is-ready .clap-n { color: #123f70; }
+button.action-btn.pop { animation: clapPop .32s ease; }
+@keyframes clapPop {
+  40% { transform: scale(1.14); }
+  100% { transform: scale(1); }
+}

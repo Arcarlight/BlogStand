@@ -15,6 +15,8 @@
     <div class="col-main"><div id="RIGHT">{{ block "main" . }}{{ end }}</div></div>
   </div>
 </div>
+{{ with site.Params.boardApi }}<script>window.CLAP_API = "{{ . }}";</script>
+<script src="{{ "js/clap.js" | relURL }}" defer></script>{{ end }}
 <script>window.FB_INDEX = "{{ "filoblog/hoshi/index.json" | absURL }}";</script>
 <script src="{{ "filoblog/search.js" | relURL }}"></script>
 </body>

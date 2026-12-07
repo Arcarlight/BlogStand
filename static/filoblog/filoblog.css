@@ -305,3 +305,17 @@ body.fb-portal {
   font-size: 54px; color: #fff;
   background: #8fa8b8; text-shadow: 0 1px 0 rgba(0,0,0,.15);
 }
+
+/* ---------- 拍手（子站条目底部） ---------- */
+.post-clap { margin: 10px 0 0; padding-top: 8px; border-top: 1px dotted #e2e6ea; text-align: right; }
+.post-clap button {
+  font: 12px/1.6 Verdana, Arial, "Hiragino Sans GB", "PingFang SC", sans-serif;
+  padding: 3px 14px;
+  border: 1px solid #b9c2cb;
+  background: linear-gradient(#ffffff, #eef2f6);
+  color: #3b5b7d;
+  cursor: pointer;
+}
+.post-clap button:hover { background: linear-gradient(#fffdf5, #fdf0d4); border-color: #d8b877; }
+.post-clap button .clap-n { margin-left: 6px; font-weight: bold; color: #b26a1a; }
+.post-clap button.pop { animation: clapPop .32s ease; }

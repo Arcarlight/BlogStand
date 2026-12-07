@@ -70,7 +70,9 @@
     {{ else }}
     {{/* ============ 打赏（那个年代叫"支付宝"） ============ */}}
     <div class="entry-actions">
-      <a class="action-btn" href="mailto:{{ site.Params.email }}?subject={{ .Title | urlquery }}">写信给站长</a>
+      <button class="action-btn clap-btn" type="button" data-clap-path="{{ .RelPermalink }}" title="拍一下手">
+        拍手<span class="clap-n">--</span>
+      </button>
       <a class="action-btn" href="#top" onclick="window.scrollTo(0,0);return false;">回到顶部</a>
     </div>
     {{ end }}

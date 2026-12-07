@@ -75,3 +75,24 @@ CREATE TABLE IF NOT EXISTS visitor_days (
   n   INTEGER NOT NULL DEFAULT 0,   -- 这一天来了几次
   PRIMARY KEY (vid, day)
 );
+
+-- ============================================================
+-- 拍手（2026-12）
+-- ------------------------------------------------------------
+-- claps      —— 每个路径累计拍了多少下
+-- clap_rate  —— 每个 IP 每分钟拍了几个（防连点刷数）
+-- 和其他表一样：原始 IP 不落库，只留 sha256 前 16 位。
+-- ============================================================
+
+CREATE TABLE IF NOT EXISTS claps (
+  path       TEXT    NOT NULL PRIMARY KEY,   -- '/blog/xxx/'（统一带尾斜杠）
+  n          INTEGER NOT NULL DEFAULT 0,
+  updated_at TEXT    NOT NULL DEFAULT ''     -- 北京时间 ISO 串
+);
+
+CREATE TABLE IF NOT EXISTS clap_rate (
+  ip_hash TEXT    NOT NULL,
+  bucket  TEXT    NOT NULL,                  -- 'm:2026-12-08T02'（分钟桶）
+  n       INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY (ip_hash, bucket)
+);
