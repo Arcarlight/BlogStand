@@ -14,11 +14,6 @@
   desc = "来自古早的沙漠蜻蜓粉丝俱乐部的 Banner"
 
 [[items]]
-  name = "虹星的博客主站"
-  url = "https://boxofhoshi.blogspot.com/"
-  desc = "Box of Hoshi"
-
-[[items]]
   name = "虹星的 X"
   url = "https://x.com/HoshiStarlightA"
   desc = "日常摸鱼与作品发布"
