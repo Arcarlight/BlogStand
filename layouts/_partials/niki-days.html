@@ -48,14 +48,23 @@
   {{- end -}}
 {{- end -}}
 
-{{- /* 和名标语：优先用 front matter 的 tagline，否则从正文里第一个含「月」的
-       <b>/<strong> 里抓（就是现在写在各页日历下面那一行） */ -}}
+{{- /* 和名标语：三种来源，按顺序找
+       1) front matter 里写了 tagline 就用它（最明确）
+       2) 日历短代码下面紧跟的那一行 <b>/<strong>（现在各月的写法：和名 + 三句）
+          —— 注意不能要求里面含「月」字：十二月的和名是「師走」，本来就没有「月」，
+          以前只按含「月」找，于是那一行在导航页上一直不显示（2026-12-07 修的）
+       3) 兜底：正文里第一个含「月」的 <b>/<strong>（老页面的写法） */ -}}
 {{- $tagline := "" -}}
 {{- with $page.Params.tagline -}}
   {{- $tagline = . -}}
 {{- else -}}
-  {{- with findRESubmatch `(?s)<(?:b|strong)>\s*([^<]*月[^<]*?)\s*</(?:b|strong)>` $page.RawContent 1 -}}
+  {{- with findRESubmatch `(?s)\{\{<\s*niki-cal\s*>\}\}.*?<(?:b|strong)>\s*([^<]+?)\s*</(?:b|strong)>` $page.RawContent 1 -}}
     {{- $tagline = index (index . 0) 1 -}}
+  {{- end -}}
+  {{- if not $tagline -}}
+    {{- with findRESubmatch `(?s)<(?:b|strong)>\s*([^<]*月[^<]*?)\s*</(?:b|strong)>` $page.RawContent 1 -}}
+      {{- $tagline = index (index . 0) 1 -}}
+    {{- end -}}
   {{- end -}}
 {{- end -}}
 
