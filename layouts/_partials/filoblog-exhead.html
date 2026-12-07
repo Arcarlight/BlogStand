@@ -1,9 +1,11 @@
-{{/* 假的 exblog 顶条：登录 / 建博客 / 搜索，链接一律指回自己 */}}
+{{/* 假的 exblog 顶条：登录 / 建博客 / 搜索，链接一律指回自己。
+     平台页（主站、登录页）用日文，博客页用中文 —— 平台是日本服务，博客是中文的。 */}}
+{{ $ja := or (eq .Type "filoblogportal") (and .Params.blog (ne .Params.blog "hoshi")) }}
 <div id="exhead">
   <a href="{{ "filoblog/" | relURL }}" class="exlogo"><span class="ico"></span><span class="a">filo</span><span class="b">blog</span></a>
   <ul>
-    <li><a href="#">登录</a></li>
-    <li><a href="#">创建博客！（免费）</a></li>
-    <li><input class="q" type="text" value=""><select class="sel"><option>站内内容</option></select><button>搜索</button></li>
+    <li><a href="{{ "filoblog/login/" | relURL }}">{{ if $ja }}ログイン{{ else }}登录{{ end }}</a></li>
+    <li><a href="{{ "filoblog/login/" | relURL }}">{{ if $ja }}ブログを開設（無料）{{ else }}创建博客！（免费）{{ end }}</a></li>
+    <li><input class="q" type="text" value=""><select class="sel"><option>{{ if $ja }}ブログ内{{ else }}站内内容{{ end }}</option></select><button>{{ if $ja }}検索{{ else }}搜索{{ end }}</button></li>
   </ul>
 </div>

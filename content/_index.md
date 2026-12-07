@@ -26,7 +26,7 @@ description: "欢迎来到虹星用来堆放日常的博客！ 这里会存一�
 </tr>
 <tr>
   <td>简易阅读版</td>
-  <td><a href='/filoblog/' target='_blank'>本站</a></td>
+  <td><a href='/filoblog/hoshi/' target='_blank'>本站</a></td>
 </tr>
 <tr>
   <td>虹星的X</td>

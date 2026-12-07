@@ -1,6 +1,0 @@
-{{ define "main" }}
-{{ $pages := partial "filoblog-sorted.html" (where .RegularPages "Params.noFeed" "!=" true) }}
-{{ $p := .Paginate $pages 8 }}
-{{ range $p.Pages }}{{ partial "filoblog-entry.html" . }}{{ end }}
-{{ partial "filoblog-pager.html" $p }}
-{{ end }}

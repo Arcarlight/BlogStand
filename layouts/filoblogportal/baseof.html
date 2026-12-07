@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=800">
+<title>{{ if eq .Kind "section" }}filoblog｜フィロルリア大陸のブログサービス{{ else }}{{ .Title }}｜filoblog{{ end }}</title>
+<link rel="stylesheet" href="{{ "filoblog/filoblog.css" | relURL }}">
+</head>
+<body class="fb-portal">
+<div class="page">
+  {{ partial "filoblog-exhead.html" . }}
+  <div class="fbp-nav">
+    <a href="{{ "filoblog/" | relURL }}">ホーム</a>
+    <a href="{{ "filoblog/" | relURL }}#new">新着記事</a>
+    <a href="{{ "filoblog/" | relURL }}#rank">ランキング</a>
+    <a href="{{ "filoblog/" | relURL }}#cat">カテゴリ</a>
+    <a href="#">テンプレート</a>
+    <a href="#">ヘルプ</a>
+  </div>
+  {{ block "main" . }}{{ end }}
+  <div class="fbp-foot">
+    <div class="fbp-foot-links">
+      <a href="#">会社概要</a>｜<a href="#">利用規約</a>｜<a href="#">プライバシーポリシー</a>｜
+      <a href="#">ヘルプ</a>｜<a href="#">お問い合わせ</a>
+    </div>
+    <div class="fbp-foot-note">
+      filoblog は フィロルリア大陸 のブログサービスです。© 2011-2026 filoblog Inc.
+    </div>
+  </div>
+</div>
+</body>
+</html>

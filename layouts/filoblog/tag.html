@@ -1,9 +1,10 @@
 {{ define "main" }}
 {{ $tag := .Params.tag }}
-{{ $sec := site.GetPage "section" "filoblog" }}
-{{ $pages := where $sec.RegularPages "Params.noFeed" "!=" true }}
+{{ $blog := .Params.blog | default "hoshi" }}
 {{ $hit := slice }}
-{{ range $pages }}{{ if in .Params.tags $tag }}{{ $hit = $hit | append . }}{{ end }}{{ end }}
+{{ range where site.RegularPages "Params.blog" $blog }}
+  {{ if and (ne .Params.noFeed true) (in (.Params.tags | default slice) $tag) }}{{ $hit = $hit | append . }}{{ end }}
+{{ end }}
 {{ range partial "filoblog-sorted.html" $hit }}{{ partial "filoblog-entry.html" . }}{{ end }}
-<div class="pager roam"><a href="{{ "filoblog/" | relURL }}">返回日记站</a></div>
+<div class="pager roam"><a href="{{ printf "filoblog/%s/" $blog | relURL }}">返回日记站</a></div>
 {{ end }}

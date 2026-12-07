@@ -1,0 +1,21 @@
+{{ define "main" }}
+<div class="fbp-login-wrap">
+  <div class="fbp-login">
+    <div class="fbp-login-t"><img src="{{ "filoblog/filo-logo.png" | relURL }}" width="110" alt="filoblog"><div class="sub">ログイン</div></div>
+    <form onsubmit="return false">
+      <div class="fbp-lrow"><label>filoblog ID</label><input type="text" name="id" placeholder="例）hoshi"></div>
+      <div class="fbp-lrow"><label>パスワード</label><input type="password" name="pw"></div>
+      <div class="fbp-lchk"><label><input type="checkbox"> 次回から自動でログイン</label></div>
+      <button class="fbp-lbtn" type="submit">ログイン</button>
+      <div class="fbp-lerr">IDかパスワードが違うようです。（ダミー画面なので何を入れても通れません）</div>
+    </form>
+    <div class="fbp-lfoot">
+      <a href="#">パスワードをお忘れの方</a>｜<a href="#">会員登録はこちら</a>
+    </div>
+  </div>
+  <div class="fbp-login-note">
+    filoblog は フィロルリア大陸 のブログサービスです。<br>
+    このページは演出のためのダミーで、実際には何もできません。
+  </div>
+</div>
+{{ end }}

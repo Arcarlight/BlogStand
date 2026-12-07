@@ -1,0 +1,51 @@
+{{ define "left" }}
+{{ $b := .Params.blog }}
+{{ $blog := dict }}
+{{ with hugo.Data.filoblog_portal }}{{ range .blogs }}{{ if eq .id $b }}{{ $blog = . }}{{ end }}{{ end }}{{ end }}
+<div id="LEFT">
+  <div class="profile"><div class="profile-body">
+    <div class="fb-ava">{{ substr $blog.owner 0 1 }}</div>
+    {{ $blog.name }}<br>by {{ $blog.owner }}
+  </div></div>
+  <div class="mn">
+    <div class="mn-ttl">最近の記事</div>
+    <div class="mn-body recent">
+      {{ range $blog.entries }}
+      <div class="recent-item"><a href="#{{ .d }}">{{ .t }}</a><span class="recent-date">{{ .d }}</span></div>
+      {{ end }}
+    </div>
+    <div class="mn-ttl">カテゴリ</div>
+    <div class="mn-body"><a href="#">未分類</a></div>
+    <div class="mn-ttl">リンク</div>
+    <div class="mn-body"><a href="{{ "filoblog/" | relURL }}">filoblog ホーム</a></div>
+  </div>
+</div>
+{{ end }}
+
+{{ define "main" }}
+{{ $b := .Params.blog }}
+{{ $blog := dict }}
+{{ with hugo.Data.filoblog_portal }}{{ range .blogs }}{{ if eq .id $b }}{{ $blog = . }}{{ end }}{{ end }}{{ end }}
+
+<div class="fb-info">
+  <div class="fb-info-name">{{ $blog.name }}</div>
+  <div class="fb-info-owner">by {{ $blog.owner }}｜{{ $blog.since }} 開設｜読者 {{ $blog.readers }} 人</div>
+  <div class="fb-info-desc">{{ $blog.desc }}</div>
+</div>
+
+{{ range $blog.entries }}
+<div class="post" id="{{ .d }}">
+  <div class="post-top">{{ time .d | time.Format "2006年 01月 02日" }}</div>
+  <div class="post-body">
+    <div class="post-head"><h2 class="post-ttl"><a href="#{{ .d }}">{{ .t }}</a></h2></div>
+    <div class="post-sub"><p>{{ .body }}</p></div>
+    <div class="post-tail"># by {{ $blog.owner }} | {{ .d }} | <span class="tag">未分類</span></div>
+  </div>
+</div>
+{{ end }}
+
+<div class="pager roam">
+  <a href="{{ "filoblog/" | relURL }}">&lt;&nbsp;filoblog ホーム</a>
+  <a href="{{ "filoblog/hoshi/" | relURL }}">星虹巢日记站へ</a>
+</div>
+{{ end }}

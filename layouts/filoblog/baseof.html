@@ -11,11 +11,11 @@
   {{ partial "filoblog-exhead.html" . }}
   {{ partial "filoblog-header.html" . }}
   <div class="cols">
-    <div class="col-left">{{ partial "filoblog-side.html" . }}</div>
+    <div class="col-left">{{ block "left" . }}{{ partial "filoblog-side.html" . }}{{ end }}</div>
     <div class="col-main"><div id="RIGHT">{{ block "main" . }}{{ end }}</div></div>
   </div>
 </div>
-<script>window.FB_INDEX = "{{ "filoblog/index.json" | absURL }}";</script>
+<script>window.FB_INDEX = "{{ "filoblog/hoshi/index.json" | absURL }}";</script>
 <script src="{{ "filoblog/search.js" | relURL }}"></script>
 </body>
 </html>

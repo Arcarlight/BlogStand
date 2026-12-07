@@ -1,11 +1,13 @@
 {{ define "main" }}
 {{ $ym := .Params.ym }}
-{{ $sec := site.GetPage "section" "filoblog" }}
+{{ $blog := .Params.blog | default "hoshi" }}
 {{ $pages := slice }}
-{{ range where $sec.RegularPages "Params.noFeed" "!=" true }}
-  {{ $dd := .Date }}{{ with .Params.d }}{{ $dd = time . }}{{ end }}
-  {{ if eq ($dd.Format "200601") $ym }}{{ $pages = $pages | append . }}{{ end }}
+{{ range where site.RegularPages "Params.blog" $blog }}
+  {{ if ne .Params.noFeed true }}
+    {{ $dd := .Date }}{{ with .Params.d }}{{ $dd = time . }}{{ end }}
+    {{ if eq ($dd.Format "200601") $ym }}{{ $pages = $pages | append . }}{{ end }}
+  {{ end }}
 {{ end }}
 {{ range partial "filoblog-sorted.html" $pages }}{{ partial "filoblog-entry.html" . }}{{ end }}
-<div class="pager roam"><a href="{{ "filoblog/" | relURL }}">返回日记站</a></div>
+<div class="pager roam"><a href="{{ printf "filoblog/%s/" $blog | relURL }}">返回日记站</a></div>
 {{ end }}

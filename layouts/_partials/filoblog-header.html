@@ -1,5 +1,14 @@
+{{/* 站名一行。真博客用站点参数，假博客从 portal 数据里取。 */}}
+{{ $blog := .Params.blog | default "hoshi" }}
+{{ $title := site.Params.filoblog.title }}
+{{ $url := site.Params.filoblog.url }}
+{{ if ne $blog "hoshi" }}
+  {{ with hugo.Data.filoblog_portal }}{{ range .blogs }}{{ if eq .id $blog }}
+    {{ $title = .name }}{{ $url = printf "%s.filoblog.jp" .id }}
+  {{ end }}{{ end }}{{ end }}
+{{ end }}
 <div id="TOP">
-  <h1 class="HEADER"><a href="{{ "filoblog/" | relURL }}">{{ site.Params.filoblog.title }}</a></h1>
-  <div class="URL"><a href="{{ "filoblog/" | relURL }}">{{ site.Params.filoblog.url }}</a></div>
-  <div class="USERMENU"><a href="{{ "" | relURL }}">博客首页</a></div>
+  <h1 class="HEADER"><a href="{{ printf "filoblog/%s/" $blog | relURL }}">{{ $title }}</a></h1>
+  <div class="URL"><a href="{{ printf "filoblog/%s/" $blog | relURL }}">{{ $url }}</a></div>
+  <div class="USERMENU"><a href="{{ "filoblog/" | relURL }}">ブログトップ</a></div>
 </div>

@@ -1,0 +1,116 @@
+{{ define "main" }}
+{{ $p := hugo.Data.filoblog_portal }}
+
+<div class="fbp-hero">
+  <div class="fbp-hero-txt">
+    <h1>フィロルリア大陸の、ブログサービス。</h1>
+    <p>日々のこと、つくったもの、旅の記録。あなたのページを、ここに。</p>
+  </div>
+  <div class="fbp-hero-cta">
+    <a class="fbp-btn-big" href="{{ "filoblog/login/" | relURL }}">ブログを開設（無料）</a>
+    <div class="fbp-hero-sub">登録は一分で終わります</div>
+  </div>
+</div>
+
+<div class="fbp-cols">
+  <div class="fbp-main">
+
+    {{/* ---- 新着記事：假博客 + 星虹巢日记站 混在一起 ---- */}}
+    {{ $items := slice }}
+    {{ range $b := $p.blogs }}
+      {{ range $e := $b.entries }}
+        {{ $items = $items | append (dict "d" $e.d "blog" $b.name "id" $b.id "t" $e.t "u" (printf "filoblog/%s/#%s" $b.id $e.d | relURL)) }}
+      {{ end }}
+    {{ end }}
+    {{ $hoshi := where site.RegularPages "Params.blog" "hoshi" }}
+    {{ $hoshi = where $hoshi "Params.noFeed" "!=" true }}
+    {{ range first 3 (partial "filoblog-sorted.html" $hoshi) }}
+      {{ $dd := .Date }}{{ with .Params.d }}{{ $dd = time . }}{{ end }}
+      {{ $t := .Title }}
+      {{ if not $t }}{{ $t = printf "%d月%d日の日記" $dd.Month $dd.Day }}{{ end }}
+      {{ $items = $items | append (dict "d" ($dd.Format "2006-01-02") "blog" site.Params.filoblog.name "id" "hoshi" "t" $t "u" .RelPermalink) }}
+    {{ end }}
+    {{ $items = sort $items "d" "desc" }}
+
+    <h2 class="fbp-h2" id="new"><img src="{{ "filoblog/icons/newspaper.png" | relURL }}" width="16" height="16" alt="">新着記事</h2>
+    <table class="fbp-new">
+      {{ range first 14 $items }}
+      <tr>
+        <td class="t">{{ substr .d 5 5 | replaceRE "-" "/" }}</td>
+        <td class="b"><a href="{{ printf "filoblog/%s/" .id | relURL }}">{{ .blog }}</a></td>
+        <td class="e"><a href="{{ .u }}">{{ .t }}</a></td>
+      </tr>
+      {{ end }}
+    </table>
+
+    <h2 class="fbp-h2" id="rank"><img src="{{ "filoblog/icons/diamond.png" | relURL }}" width="16" height="16" alt="">注目のブログ</h2>
+    <div class="fbp-cards">
+      {{ range $p.blogs }}
+      <div class="fbp-card">
+        <div class="fbp-card-h"><a href="{{ printf "filoblog/%s/" .id | relURL }}">{{ .name }}</a></div>
+        <div class="fbp-card-o">by {{ .owner }}｜{{ .since }} 開設</div>
+        <div class="fbp-card-d">{{ .desc }}</div>
+        <div class="fbp-card-m">読者 {{ .readers }} 人｜{{ .skin }} テンプレート</div>
+      </div>
+      {{ end }}
+      <div class="fbp-card fbp-card-self">
+        <div class="fbp-card-h"><a href="{{ "filoblog/hoshi/" | relURL }}">{{ site.Params.filoblog.name }}</a></div>
+        <div class="fbp-card-o">by {{ site.Params.authorName }}｜2013年 開設</div>
+        <div class="fbp-card-d">日记、小记，还有一些画。属于站长自己的那一个。</div>
+        <div class="fbp-card-m">読者 128 人｜旧式テンプレート</div>
+      </div>
+    </div>
+
+    <div class="fbp-adbox">
+      <div class="fbp-ad-title">広告</div>
+      <div class="fbp-ad-body">ここに広告が入ります（320×100）</div>
+    </div>
+  </div>
+
+  <div class="fbp-side">
+    <div class="fbp-box">
+      <div class="fbp-box-t">ログイン</div>
+      <div class="fbp-box-b">
+        <form action="{{ "filoblog/login/" | relURL }}" method="get">
+          <div class="fbp-row"><label>filoblog ID</label><input type="text" name="id"></div>
+          <div class="fbp-row"><label>パスワード</label><input type="password" name="pw"></div>
+          <button type="submit">ログイン</button>
+        </form>
+        <div class="fbp-mini"><a href="{{ "filoblog/login/" | relURL }}">会員登録はこちら</a></div>
+      </div>
+    </div>
+
+    <div class="fbp-box" id="cat">
+      <div class="fbp-box-t">カテゴリ</div>
+      <div class="fbp-box-b">
+        <a href="#">日記・つぶやき</a><br>
+        <a href="#">絵・イラスト</a><br>
+        <a href="#">ゲーム制作</a><br>
+        <a href="#">写真</a><br>
+        <a href="#">旅行・おでかけ</a><br>
+        <a href="#">本・音楽</a><br>
+        <a href="#">その他</a>
+      </div>
+    </div>
+
+    <div class="fbp-box">
+      <div class="fbp-box-t">お知らせ</div>
+      <div class="fbp-box-b">
+        {{ range $p.news }}
+        <div class="fbp-news"><span class="d">{{ .d }}</span><br>{{ .t }}</div>
+        {{ end }}
+      </div>
+    </div>
+
+    <div class="fbp-box">
+      <div class="fbp-box-t">運営</div>
+      <div class="fbp-box-b fbp-mini">
+        {{ $p.site.opened }} サービス開始<br>
+        登録ブログ数 {{ $p.site.blogs }}<br>
+        会員数 {{ $p.site.members }}<br>
+        <a href="#">採用情報</a>｜<a href="#">API</a>
+      </div>
+    </div>
+  </div>
+</div>
+{{ end }}

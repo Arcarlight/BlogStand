@@ -1,23 +1,24 @@
 {{- /*
   内容适配器：构建时把 content/niki 下每个月一篇的日记，按 <h2> 切成「一天一条」的页面。
 
-  产出三种页面（都在 /filoblog/ 这一节下面）：
-    d/20261204   一天一条，正文照常走 markdown 渲染
-    m/202612     月存档（日历左右箭头指向它）
-    tag/<标签>   某个标签下的所有条目
+  filoblog 是虚构的博客平台，星虹巢日记站是它下面的一个博客（id = hoshi）。
+  所以在 /filoblog/hoshi/ 下面产出三种页面：
+    hoshi/d/20261204   一天一条，正文照常走 markdown 渲染
+    hoshi/m/202612     月存档（日历左右箭头指向它）
+    hoshi/tag/<标签>   某个标签下的所有条目
 
+  另外按 data/filoblog_portal.toml 里的假博客，各造一个页面（/filoblog/<id>/）。
   日记原文件只读，不改一个字。
 */ -}}
 
 {{- $root := "content/niki" -}}
-{{- $days := slice -}}          {{/* 收集所有日子，供标签页和月页用 */}}
-{{- $months := slice -}}
+{{- $days := slice -}}
 {{- $files := os.ReadDir $root -}}
 
 {{- range $files -}}
   {{- if and (not .IsDir) (hasPrefix .Name "niki_") (strings.HasSuffix .Name ".md") -}}
     {{- $name := .Name -}}
-    {{- $ym := substr $name 5 6 -}}      {{/* niki_202612.md -> 202612 */}}
+    {{- $ym := substr $name 5 6 -}}
     {{- $year := substr $ym 0 4 -}}
     {{- $month := substr $ym 4 2 -}}
     {{- $raw := os.ReadFile (path.Join $root $name) -}}
@@ -30,7 +31,7 @@
     {{- range after 1 $parts -}}
       {{- $seg := . -}}
       {{- $mmdd := replaceRE `(?s)^.*?id="(\d{4})".*$` "$1" $seg -}}
-      {{- if ne $mmdd $seg -}}   {{/* 真的抓到锚点才算一天 */}}
+      {{- if ne $mmdd $seg -}}
         {{- $hasDay = true -}}
         {{- $dd := substr $mmdd 2 2 -}}
         {{- $md := printf "%s-%s-%s" $year (substr $mmdd 0 2) $dd -}}
@@ -46,10 +47,11 @@
         {{- $days = $days | append (dict "ym" $ym "mmdd" $mmdd "date" $md "tags" $tags) -}}
 
         {{- $.AddPage (dict
-              "path"    (printf "d/%s%s" $year $mmdd)
+              "path"    (printf "hoshi/d/%s%s" $year $mmdd)
               "date"    (time $md)
               "params"  (dict
                           "kind"      "day"
+                          "blog"      "hoshi"
                           "ym"        $ym
                           "d"         $md
                           "mmdd"      $mmdd
@@ -61,29 +63,39 @@
     {{- end -}}
 
     {{- if $hasDay -}}
-      {{- $months = $months | append $ym -}}
       {{- $.AddPage (dict
-            "path"   (printf "m/%s" $ym)
+            "path"   (printf "hoshi/m/%s" $ym)
             "date"   (time (printf "%s-%s-01" $year $month))
             "layout" "month"
             "title"  (printf "%s年 %s月" $year $month)
-            "params" (dict "kind" "month" "ym" $ym "noFeed" true "updateLog" false)) -}}
+            "params" (dict "kind" "month" "blog" "hoshi" "ym" $ym "noFeed" true "updateLog" false)) -}}
     {{- end -}}
   {{- end -}}
 {{- end -}}
 
-{{/* 标签页：把收集到的标签去重，各造一页 */}}
+{{/* 标签页 */}}
 {{- $allTags := slice -}}
 {{- range $days -}}
   {{- range .tags }}{{ $allTags = $allTags | append . }}{{ end -}}
 {{- end -}}
 {{- range $allTags | uniq | sort -}}
   {{- $t := . -}}
-  {{- $n := 0 -}}
-  {{- range $days -}}{{ if in .tags $t }}{{ $n = add $n 1 }}{{ end }}{{ end -}}
   {{- $.AddPage (dict
-        "path"   (printf "tag/%s" $t)
+        "path"   (printf "hoshi/tag/%s" $t)
         "layout" "tag"
         "title"  $t
-        "params" (dict "kind" "tag" "tag" $t "noFeed" true "updateLog" false)) -}}
+        "params" (dict "kind" "tag" "blog" "hoshi" "tag" $t "noFeed" true "updateLog" false)) -}}
+{{- end -}}
+
+{{/* 假博客：一个博客一页，条目直接写在页面上 */}}
+{{- with hugo.Data.filoblog_portal -}}
+  {{- range .blogs -}}
+    {{- $b := . -}}
+    {{- $.AddPage (dict
+          "path"   $b.id
+          "layout" "fakeblog"
+          "title"  $b.name
+          "date"   (time (index $b.entries 0).d)
+          "params" (dict "kind" "fakeblog" "blog" $b.id "noFeed" true "updateLog" false)) -}}
+  {{- end -}}
 {{- end -}}

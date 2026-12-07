@@ -146,3 +146,162 @@ h2.post-ttl a { color: #73187B; }
 .fb-t { font-weight: bold; }
 .fb-x { color: #777; font-size: 10px; margin-top: 1px; }
 .fb-empty { color: #999; }
+
+/* ============================================================
+   filoblog 主站（平台门户）—— 2013 年那种服务首页
+   ============================================================ */
+body.fb-portal {
+  background: #f2f3f5;
+  font: 12px/1.6 Verdana, Arial, "Hiragino Sans GB", "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: #333;
+  padding: 0 0 40px;
+  word-break: normal;
+}
+.fb-portal a { color: #14639b; }
+.fb-portal a:hover { color: #d35400; text-decoration: underline; }
+.fb-portal .page { width: 880px; }
+
+/* 平台导航条 */
+.fbp-nav {
+  background: #3b5b7d;
+  border-top: 1px solid #2c4560;
+  border-bottom: 1px solid #2c4560;
+  padding: 0 6px;
+  margin-bottom: 14px;
+}
+.fbp-nav a {
+  display: inline-block;
+  padding: 6px 12px 5px;
+  color: #e8eef4;
+  font-size: 12px;
+  border-right: 1px solid #4d6c8d;
+}
+.fbp-nav a:hover { background: #4a6d92; color: #fff; text-decoration: none; }
+
+/* 头图区 */
+.fbp-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(#ffffff, #eaf1f8);
+  border: 1px solid #cfd9e3;
+  padding: 18px 22px;
+  margin-bottom: 16px;
+}
+.fbp-hero h1 { margin: 0 0 4px; font-size: 17px; color: #2b4664; letter-spacing: 1px; }
+.fbp-hero p { margin: 0; font-size: 12px; color: #66788c; }
+.fbp-btn-big {
+  display: inline-block;
+  background: linear-gradient(#ff9b3d, #ef7f11);
+  border: 1px solid #d9700a;
+  border-radius: 3px;
+  color: #fff !important;
+  font-weight: bold;
+  font-size: 13px;
+  padding: 8px 16px;
+  text-shadow: 0 1px 0 rgba(0,0,0,.18);
+  text-decoration: none !important;
+}
+.fbp-btn-big:hover { background: linear-gradient(#ffab57, #f98a1c); }
+.fbp-hero-sub { font-size: 11px; color: #8899aa; text-align: center; margin-top: 5px; }
+
+/* 两栏 */
+.fbp-cols { display: flex; align-items: flex-start; }
+.fbp-main { width: 616px; flex: none; }
+.fbp-side { width: 248px; flex: none; margin-left: 16px; }
+
+/* 区块标题 */
+.fbp-h2 {
+  margin: 18px 0 8px;
+  padding: 4px 0 4px 8px;
+  font-size: 13px;
+  color: #2b4664;
+  border-left: 4px solid #d35400;
+  border-bottom: 1px solid #d9dde2;
+  background: #fff;
+}
+.fbp-h2 img { vertical-align: -3px; margin-right: 5px; }
+
+/* 新着記事 */
+.fbp-new { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid #d9dde2; }
+.fbp-new tr { border-bottom: 1px dotted #dfe3e8; }
+.fbp-new tr:last-child { border-bottom: 0; }
+.fbp-new td { padding: 5px 8px; vertical-align: top; }
+.fbp-new .t { width: 54px; color: #8a97a5; font-size: 11px; font-family: Verdana; white-space: nowrap; }
+.fbp-new .b { width: 150px; font-size: 11px; }
+.fbp-new .b a { color: #14639b; }
+.fbp-new .e { color: #333; }
+
+/* 注目のブログ */
+.fbp-cards { display: flex; flex-wrap: wrap; gap: 10px; }
+.fbp-card {
+  width: 292px;
+  background: #fff;
+  border: 1px solid #d9dde2;
+  padding: 9px 11px;
+  box-sizing: border-box;
+}
+.fbp-card-self { background: #fdf8ef; border-color: #e8dcc4; }
+.fbp-card-h { font-weight: bold; font-size: 13px; }
+.fbp-card-o { font-size: 10px; color: #8a97a5; margin: 2px 0 4px; }
+.fbp-card-d { font-size: 11px; color: #55606c; }
+.fbp-card-m { font-size: 10px; color: #9aa5b1; margin-top: 6px; border-top: 1px dotted #e6e9ed; padding-top: 4px; }
+
+/* 广告位 */
+.fbp-adbox { margin-top: 18px; background: #fff; border: 1px dashed #ccd2d9; text-align: center; padding: 12px; color: #a9b3bd; }
+.fbp-ad-title { font-size: 9px; color: #b6bfc8; text-align: left; margin-bottom: 6px; }
+
+/* 侧栏盒子 */
+.fbp-box { background: #fff; border: 1px solid #cfd9e3; margin-bottom: 14px; }
+.fbp-box-t {
+  background: linear-gradient(#f2f6fa, #e3eaf2);
+  border-bottom: 1px solid #cfd9e3;
+  padding: 4px 8px;
+  font-weight: bold;
+  font-size: 12px;
+  color: #2b4664;
+}
+.fbp-box-b { padding: 9px 10px; font-size: 11px; line-height: 1.9; }
+.fbp-row { margin-bottom: 5px; }
+.fbp-row label { display: block; font-size: 10px; color: #7d8a97; margin-bottom: 1px; }
+.fbp-row input { width: 100%; border: 1px solid #b6bfc8; padding: 2px 3px; font-size: 12px; box-sizing: border-box; }
+.fbp-box-b button { margin-top: 4px; border: 1px solid #8f9aa5; background: linear-gradient(#fdfefe, #e8ebee); padding: 3px 12px; font-size: 11px; cursor: default; }
+.fbp-mini { font-size: 10px; color: #8a97a5; margin-top: 6px; }
+.fbp-news { border-bottom: 1px dotted #e2e6ea; padding: 3px 0 5px; font-size: 11px; }
+.fbp-news .d { color: #a0aab4; font-size: 10px; font-family: Verdana; }
+
+/* 页脚 */
+.fbp-foot { margin-top: 22px; padding-top: 12px; border-top: 1px solid #d9dde2; text-align: center; color: #8a97a5; font-size: 11px; line-height: 2; }
+.fbp-foot-links a { color: #6b8aa8; }
+
+/* ---------- 登录页 ---------- */
+.fbp-login-wrap { padding: 26px 0 40px; }
+.fbp-login { width: 340px; margin: 0 auto; background: #fff; border: 1px solid #cfd9e3; }
+.fbp-login-t { text-align: center; padding: 18px 0 10px; border-bottom: 1px solid #e3e8ee; background: linear-gradient(#fff, #f4f7fa); }
+.fbp-login-t .sub { font-size: 12px; color: #66788c; margin-top: 6px; letter-spacing: 2px; }
+.fbp-login form { padding: 14px 20px 6px; }
+.fbp-lrow { margin-bottom: 9px; }
+.fbp-lrow label { display: block; font-size: 11px; color: #55606c; margin-bottom: 2px; }
+.fbp-lrow input { width: 100%; border: 1px solid #b6bfc8; padding: 4px 5px; font-size: 12px; box-sizing: border-box; }
+.fbp-lchk { font-size: 10px; color: #7d8a97; margin: 4px 0 10px; }
+.fbp-lbtn {
+  width: 100%; border: 1px solid #8f9aa5; padding: 6px; font-size: 13px; font-weight: bold;
+  background: linear-gradient(#fdfefe, #e4e9ee); color: #2b4664; cursor: default;
+}
+.fbp-lerr { margin: 10px 0 0; padding: 6px 8px; background: #fdf2f2; border: 1px solid #f0d4d4; color: #b23b52; font-size: 11px; }
+.fbp-lfoot { border-top: 1px solid #e3e8ee; padding: 9px; text-align: center; font-size: 11px; }
+.fbp-login-note { text-align: center; font-size: 10px; color: #9aa5b1; margin-top: 16px; line-height: 1.9; }
+
+/* ---------- 假博客的自我说明条 ---------- */
+.fb-info { background: #fff; border: 1px solid #d9dde2; padding: 10px 14px; margin-bottom: 12px; }
+.fb-info-name { font-size: 15px; font-weight: bold; color: #2b4664; }
+.fb-info-owner { font-size: 10px; color: #8a97a5; margin: 3px 0 5px; }
+.fb-info-desc { font-size: 11px; color: #55606c; }
+
+/* 假博客的头像：没有图，就用一个色块加首字 */
+.fb-ava {
+  width: 150px; height: 150px; margin: 0 auto 8px;
+  line-height: 150px; text-align: center;
+  font-size: 54px; color: #fff;
+  background: #8fa8b8; text-shadow: 0 1px 0 rgba(0,0,0,.15);
+}
