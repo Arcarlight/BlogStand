@@ -36,6 +36,8 @@
         {{- $dd := substr $mmdd 2 2 -}}
         {{- $md := printf "%s-%s-%s" $year (substr $mmdd 0 2) $dd -}}
         {{- $body := replaceRE `(?s)^.*?</h2>` "" $seg -}}
+        {{- /* 日记里每天后面跟着一条 <hr /> 当分隔线；切成单日之后它就成了多余的尾巴 */ -}}
+        {{- $body = replaceRE `(?s)\s*<hr\s*/?>\s*$` "" $body -}}
 
         {{- $tags := slice "日记" -}}
         {{- with hugo.Data.filoblog_days -}}
