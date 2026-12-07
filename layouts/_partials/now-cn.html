@@ -1,0 +1,5 @@
+{{- /* 北京时间的「现在」。
+       Hugp 的 now 跟构建机的时区走：GitHub Actions 跑在 UTC，
+       不加这一层的话，「今天」会比国内晚八小时 —— 日历会把昨天标成今天。
+       固定 +08:00（无夏令时），返回一个 time；用的时候 .Format / .Day 都行。 */ -}}
+{{- return (time.AsTime (add now.Unix 28800)).UTC -}}

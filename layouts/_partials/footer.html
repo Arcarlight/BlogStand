@@ -18,7 +18,7 @@
   <p class="footer-tips">
     本站已运行 <strong id="site-uptime" data-since="{{ site.Params.startDate }}">--</strong> 天
     <span class="sep">|</span>
-    最后更新 {{ now.Format "2006-01-02" }}
+    最后更新 {{ (partial "now-cn.html" .).Format "2006-01-02" }}
     {{ with site.Params.boardApi }}
     <span class="sep">|</span>
     已拍手 <strong id="clap-total">--</strong> 次

@@ -3,9 +3,10 @@
 {{- $blog := .Params.blog | default "hoshi" -}}
 {{- $all := partial "filoblog-blogpages.html" $blog -}}
 {{- $entries := where $all "Params.noFeed" "!=" true -}}
+{{- $cnNow := partial "now-cn.html" . -}}
 {{- $ym := .Params.ym -}}
 {{- if not $ym -}}
-  {{- if not .Date.IsZero -}}{{ $ym = .Date.Format "200601" }}{{- else -}}{{ $ym = now.Format "200601" }}{{- end -}}
+  {{- if not .Date.IsZero -}}{{ $ym = .Date.Format "200601" }}{{- else -}}{{ $ym = $cnNow.Format "200601" }}{{- end -}}
 {{- end -}}
 
 <div id="LEFT">
@@ -48,7 +49,7 @@
               {{- $ds := string $d }}
               {{- $cls := "" }}
               {{- if eq (mod $c 7) 0 }}{{ $cls = "cal-sun" }}{{ else if eq (mod $c 7) 6 }}{{ $cls = "cal-sat" }}{{ end }}
-              {{- if and (eq $ym (now.Format "200601")) (eq $d now.Day) }}{{ $cls = "cal-today" }}{{ end }}
+              {{- if and (eq $ym ($cnNow.Format "200601")) (eq $d $cnNow.Day) }}{{ $cls = "cal-today" }}{{ end }}
               {{- with index $links $ds }}
               <td class="{{ $cls }} has"><a href="{{ . }}">{{ $d }}</a></td>
               {{- else }}
