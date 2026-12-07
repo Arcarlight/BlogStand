@@ -25,8 +25,8 @@ description: "欢迎来到虹星用来堆放日常的博客！ 这里会存一�
   <td><a href='/blog/sokuzai-collected/' target='_blank'>本站</a></td>
 </tr>
 <tr>
-  <td>虹星的博客主站</td>
-  <td><a href='https://boxofhoshi.blogspot.com/' target='_blank'>外部</a></td>
+  <td>简易阅读版</td>
+  <td><a href='/filoblog/' target='_blank'>本站</a></td>
 </tr>
 <tr>
   <td>虹星的X</td>
