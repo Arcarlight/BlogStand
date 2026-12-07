@@ -1,0 +1,137 @@
+/* FiloBlog —— 2013 年老博客的复刻样式（自己写的，只参考了 exblog 的数值） */
+* { box-sizing: content-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: #fff;
+  font: 13px/1.5 Verdana, Arial, "Hiragino Sans GB", "PingFang SC", "Microsoft YaHei", "Heiti SC", sans-serif;
+  color: #000;
+  word-break: break-all;
+  padding: 0 10px 40px;
+}
+a { color: #73187B; text-decoration: none; }
+a:visited { color: #73187B; }
+a:hover { color: #B288B5; text-decoration: underline; }
+
+.page { width: 754px; margin: 0 auto; }
+
+/* ---------- 顶条（假 exblog 工具栏） ---------- */
+#exhead {
+  border-bottom: 1px solid #e5e5e5;
+  padding: 8px 0 6px;
+  font-size: 11px;
+  color: #333;
+  overflow: hidden;
+}
+#exhead .exlogo { float: left; font: bold 17px/1.2 Verdana, sans-serif; letter-spacing: -0.5px; }
+#exhead .exlogo .ico {
+  display: inline-block; width: 12px; height: 12px; margin-right: 3px;
+  background: #E2471E; border-radius: 2px; vertical-align: -1px;
+}
+#exhead .exlogo .a { color: #E2471E; }
+#exhead .exlogo .b { color: #7A1F7A; }
+#exhead ul { float: right; margin: 0; padding: 0; list-style: none; }
+#exhead li { display: inline; margin-left: 12px; }
+#exhead .q { width: 150px; border: 1px solid #ccc; background: #FFFDE8; font-size: 11px; padding: 2px; }
+#exhead .sel { font-size: 11px; }
+
+/* ---------- 站名 ---------- */
+#TOP { border-bottom: 5px solid #AD94C6; }
+h1.HEADER { margin: 25px 0 0 10px; font: bold 12pt Tahoma, Verdana, sans-serif; }
+h1.HEADER a { color: #A5307B; }
+h1.HEADER a:hover { color: #BC88AA; text-decoration: none; }
+.URL { margin: 0 0 32px 10px; font-family: Verdana; font-size: 8pt; letter-spacing: 1px; }
+.URL a { color: #666; }
+.URL a:hover { color: #BBB; }
+.USERMENU { margin: 10px 0 3px; text-align: right; }
+
+/* ---------- 两栏 ---------- */
+.cols { display: flex; align-items: flex-start; }
+.col-left { width: 216px; flex: none; }
+.col-main { flex: 1; min-width: 0; }
+
+/* ---------- 左栏 ---------- */
+#LEFT {
+  width: 194px; padding: 10px; margin: 10px 0 50px;
+  background: #EFE7EF; border: 1px solid #D3E1CB; overflow: hidden;
+}
+.profile {
+  width: 192px; background: #fff; line-height: 140%; margin-bottom: 10px;
+  border-top: 1px solid #F5F5F4; border-left: 1px solid #F5F5F4;
+  border-right: 1px solid #BAB7AD; border-bottom: 1px solid #BAB7AD;
+}
+.profile-body { margin: 7px; padding: 10px; background: #E9E8E5; line-height: 130%; overflow: hidden; text-align: center; }
+.profile-body img { display: block; margin: 0 auto 8px; border: 0; }
+
+.cal {
+  width: 192px; padding: 10px 0; margin-bottom: 20px; background: #fff; line-height: 150%; text-align: center;
+  border-top: 1px solid #F5F5F4; border-left: 1px solid #F5F5F4;
+  border-right: 1px solid #BAB7AD; border-bottom: 1px solid #BAB7AD;
+}
+.cal-head { width: 146px; margin: 0 10px; padding: 6px 12px; background: #F6F6F6; font-size: 8pt; font-family: Verdana; }
+.cal-body { width: 166px; padding: 12px; font-size: 8pt; font-family: Verdana; background: #fff; }
+.cal-body table { width: 100%; border-collapse: separate; border-spacing: 1px; }
+.cal-body td { font-family: Verdana; font-size: 7pt; text-align: center; line-height: 150%; }
+.cal-sun { font-weight: bold; color: #D36654; }
+.cal-sat { font-weight: bold; color: #3572A1; }
+.cal-day { font-weight: bold; }
+.cal-body td.cal-today { background: #EEEFEF; color: #3D5586; font-weight: bold; }
+.cal-body td.has a { text-decoration: underline; }
+
+.mn { padding: 0 10px; }
+.mn-ttl {
+  margin-top: 20px; margin-bottom: 10px; padding: 0 0 2px 15px;
+  border-bottom: 1px dotted #BBB; font-weight: bold; line-height: 120%;
+  position: relative;
+}
+.mn-ttl:before { content: ""; position: absolute; left: 2px; top: 4px; width: 6px; height: 6px; background: #B49ACB; transform: rotate(45deg); }
+.mn-body { line-height: 1.6; }
+
+/* ---------- 最近の更新 ---------- */
+.recent-item { margin-bottom: 8px; line-height: 1.35; }
+.recent-date { display: block; font: 8pt/1.4 Verdana; color: #888; }
+
+/* ---------- 検索 ---------- */
+.search { padding-top: 2px; }
+.search .txtfld { width: 100px; font-size: 9pt; border: 1px solid #666678; background: #fff; padding: 1px 2px; }
+.search button { font-size: 9pt; padding: 1px 6px; }
+
+/* ---------- 皮肤页脚（在侧栏外、白底上） ---------- */
+.skin-footer { width: 216px; text-align: center; margin: 4px 0 40px; }
+.banner { margin-bottom: 8px; }
+.banner img { display: block; margin: 0 auto 4px; border: 0; }
+.banner-sub { font-size: 9px; color: #999; letter-spacing: 0.5px; }
+.banner-sub a { color: #999; }
+.xml { font-family: Verdana; font-size: 8pt; line-height: 1.5; color: #333; }
+
+/* ---------- 正文 ---------- */
+#RIGHT { margin: 10px 0 50px 10px; }
+.post { padding-bottom: 20px; }
+.post-top {
+  border: 1px solid #D0D0CC; padding: 2px 15px 1px; margin-bottom: 5px;
+  font-family: Verdana; font-size: 11px; letter-spacing: 2px; color: #727272;
+}
+.post-body { border: 1px solid #E2E9D3; background: #F9F9F9; padding: 15px; }
+.post-head { border-bottom: 1px dotted #888; padding-bottom: 7px; margin-bottom: 20px; overflow: hidden; }
+h2.post-ttl { margin: 0; font-size: 13px; font-weight: bold; }
+h2.post-ttl a { color: #73187B; }
+.post-sub { width: 490px; overflow: hidden; line-height: 1.5; }
+.post-sub p { margin: 0 0 1em; }
+.post-sub img { max-width: 490px; height: auto; }
+.post-tail {
+  padding: 25px 0; font-family: Tahoma; font-size: 8pt; text-align: right; color: #666;
+}
+.post-tail .tag { color: #73187B; }
+
+/* ---------- 翻页 ---------- */
+.pager { text-align: center; font-family: Arial; font-size: 12px; color: #999; padding: 5px 0 0; margin-bottom: 30px; }
+.pager a, .pager span {
+  display: inline-block; margin: 5px 5px 0 0; padding: 2px 8px; line-height: 2;
+  border: 1px solid #E5E5E5; background: #fff; color: #666;
+}
+.pager .current { background: #E5E5E5; font-weight: bold; }
+.pager a:hover { background: #E5E5E5; color: #333; text-decoration: none; }
+
+/* 单条页 / 月页底部的跳转 */
+.pager.roam { text-align: center; font: 12px/1.8 Arial; margin: 10px 0 40px; }
+.pager.roam a { display: inline-block; margin: 0 6px; padding: 2px 10px; border: 1px solid #E5E5E5; background: #fff; }
+.pager .off { color: #bbb; }

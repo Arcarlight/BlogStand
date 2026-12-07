@@ -1,0 +1,6 @@
+{{ define "main" }}
+{{ $pages := where .RegularPages "Params.noFeed" "!=" true }}
+{{ $p := .Paginate (sort $pages "Params.d" "desc") 8 }}
+{{ range $p.Pages }}{{ partial "filoblog-entry.html" . }}{{ end }}
+{{ partial "filoblog-pager.html" $p }}
+{{ end }}

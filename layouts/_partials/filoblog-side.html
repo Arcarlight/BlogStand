@@ -1,0 +1,102 @@
+{{- /* 子站左栏：头像 / 日历 / 分类 / 以前的记事 / 最近更新 / 链接 / 皮肤页脚 */ -}}
+{{- $sec := site.GetPage "section" "filoblog" -}}
+{{- $entries := where $sec.RegularPages "Params.noFeed" "!=" true -}}
+{{- $ym := .Params.ym -}}
+{{- if not $ym -}}
+  {{- if not .Date.IsZero -}}{{ $ym = .Date.Format "200601" }}{{- else -}}{{ $ym = now.Format "200601" }}{{- end -}}
+{{- end -}}
+
+<div id="LEFT">
+
+  <div class="profile"><div class="profile-body">
+    <img src="{{ site.Params.filoblog.avatar | relURL }}" width="150" height="150" alt="">
+    {{ site.Params.filoblog.name }}<br>by {{ site.Params.authorName }}
+    <div><a href="{{ "filoblog/" | relURL }}" style="font-size:90%">图片一览</a></div>
+  </div></div>
+
+  {{- $first := time (printf "%s-%s-01T00:00:00Z" (substr $ym 0 4) (substr $ym 4 2)) }}
+  {{- $lastDay := ($first.AddDate 0 1 -1).Day }}
+  {{- $start := int $first.Weekday }}
+  {{- $prevYM := ($first.AddDate 0 -1 0).Format "200601" }}
+  {{- $nextYM := ($first.AddDate 0 1 0).Format "200601" }}
+  {{- $links := dict }}
+  {{- range $entries }}
+    {{- if and (eq .Params.kind "day") (eq .Params.ym $ym) }}
+      {{- $links = merge $links (dict (strings.TrimLeft "0" (substr .Params.d 8 2)) .RelPermalink) }}
+    {{- end }}
+  {{- end }}
+
+  <div class="cal">
+    <div class="cal-head">
+      <a href="{{ printf "filoblog/m/%s/" $prevYM | relURL }}">&lt;</a>
+      <a href="{{ printf "filoblog/m/%s/" $ym | relURL }}">{{ $first.Format "January 2006" }}</a>
+      <a href="{{ printf "filoblog/m/%s/" $nextYM | relURL }}">&gt;</a>
+    </div>
+    <div class="cal-body">
+      <table>
+        <tr><td class="cal-sun">S</td><td class="cal-day">M</td><td class="cal-day">T</td><td class="cal-day">W</td><td class="cal-day">T</td><td class="cal-day">F</td><td class="cal-sat">S</td></tr>
+        {{- $rows := div (add (add $start $lastDay) 6) 7 }}
+        {{- range $r := seq 0 (sub $rows 1) }}
+        <tr>
+          {{- range $c := seq 0 6 }}
+            {{- $d := add (sub (add (mul $r 7) $c) $start) 1 }}
+            {{- if and (ge $d 1) (le $d $lastDay) }}
+              {{- $ds := string $d }}
+              {{- $cls := "" }}
+              {{- if eq (mod $c 7) 0 }}{{ $cls = "cal-sun" }}{{ else if eq (mod $c 7) 6 }}{{ $cls = "cal-sat" }}{{ end }}
+              {{- if and (eq $ym (now.Format "200601")) (eq $d now.Day) }}{{ $cls = "cal-today" }}{{ end }}
+              {{- with index $links $ds }}
+              <td class="{{ $cls }} has"><a href="{{ . }}">{{ $d }}</a></td>
+              {{- else }}
+              <td class="{{ $cls }}">{{ $d }}</td>
+              {{- end }}
+            {{- else }}
+              <td class="{{ if eq (mod $c 7) 0 }}cal-sun{{ else if eq (mod $c 7) 6 }}cal-sat{{ end }}"></td>
+            {{- end }}
+          {{- end }}
+        </tr>
+        {{- end }}
+      </table>
+    </div>
+  </div>
+
+  <div class="mn">
+    <div class="mn-ttl">分类</div>
+    <div class="mn-body">
+      {{- range where $sec.RegularPages "Params.kind" "tag" }}
+      <a href="{{ .RelPermalink }}">{{ .Params.tag }}</a><br>
+      {{- end }}
+    </div>
+
+    <div class="mn-ttl">以前的记事</div>
+    <div class="mn-body">
+      {{- range sort (where $sec.RegularPages "Params.kind" "month") "Date" "desc" }}
+      <a href="{{ .RelPermalink }}">{{ .Title }}</a><br>
+      {{- end }}
+    </div>
+
+    <div class="mn-ttl">最近更新</div>
+    <div class="mn-body recent">
+      {{- range first 5 (sort $entries "Params.d" "desc") }}
+      {{ $dd := time .Params.d }}
+      <div class="recent-item"><a href="{{ .RelPermalink }}">{{ with .Title }}{{ . }}{{ else }}{{ $dd.Format "1月2日" }}的日记{{ end }}</a><span class="recent-date">{{ $dd.Format "2006-01-02" }}</span></div>
+      {{- end }}
+    </div>
+
+    <div class="mn-ttl">链接</div>
+    <div class="mn-body">
+      {{- range $i, $l := hugo.Data.links.items }}{{ if lt $i 6 }}
+      <a href="{{ $l.url }}">{{ $l.name }}</a><br>
+      {{- end }}{{ end }}
+    </div>
+  </div>
+
+</div>
+
+<div class="skin-footer">
+  <div class="banner">
+    <a href="{{ "filoblog/" | relURL }}"><img src="{{ "filoblog/filo-logo.png" | relURL }}" width="150" height="46" alt="filoblog"></a>
+    <div class="banner-sub">返回 Filo 首页</div>
+  </div>
+  <div class="xml"><a href="{{ "filoblog/index.xml" | relURL }}">XML</a> | <a href="{{ "filoblog/index.xml" | relURL }}">ATOM</a><br><br>skin by <a href="{{ "filoblog/" | relURL }}">filo</a></div>
+</div>

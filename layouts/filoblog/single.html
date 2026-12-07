@@ -1,0 +1,8 @@
+{{ define "main" }}
+{{ partial "filoblog-entry.html" . }}
+<div class="pager roam">
+  {{ with .NextInSection }}<a href="{{ .RelPermalink }}">&lt;&nbsp;前一条</a>{{ end }}
+  <a href="{{ "filoblog/" | relURL }}">返回日记站</a>
+  {{ with .PrevInSection }}<a href="{{ .RelPermalink }}">后一条&nbsp;&gt;</a>{{ end }}
+</div>
+{{ end }}

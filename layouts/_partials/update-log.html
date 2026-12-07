@@ -25,7 +25,8 @@
                                            （从首页手写列表搬过来的历史记录就是这种）
      ============================================================ */}}
 {{- $limit := int (.limit | default 8) }}
-{{- $exclude := .excludeSections | default slice }}
+{{/* 子站 /filoblog/ 的两百来个日页永远不进主站的更新日志 */}}
+{{- $exclude := append (slice "filoblog") (.excludeSections | default slice) }}
 {{- $onlyManual := .onlyManual | default false }}
 {{- $newDays := int (site.Params.updateLogNewDays | default 7) }}
 {{/* 「新」按**日历日**比，不按时刻。

@@ -251,6 +251,15 @@ timeZone = "Asia/Shanghai"
   #    得去 GitHub 把对应 Issue 改个名才能接上。
   utterancesIssue = "pathname"
 
+  # ---- 子站 /filoblog/（旧式个人日记站）----
+  # 只给 layouts/filoblog/ 那套模板用；主站不读这些键。
+  [params.filoblog]
+    title  = "Hoshi's Nikki Station Easyread ver."
+    url    = "hoshi.filoblog.jp"
+    name   = "星虹巢日记站"
+    avatar = "/filoblog/avatar.png"
+    perPage = 8
+
 # ------------------------------------------------------------
 #  导航栏
 # ------------------------------------------------------------

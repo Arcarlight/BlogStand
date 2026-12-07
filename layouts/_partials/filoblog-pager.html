@@ -1,0 +1,10 @@
+{{/* 上一页 / 下一页 + 页码 */}}
+{{ if gt .TotalPages 1 }}
+<div class="pager">
+  {{ if .HasPrev }}<a href="{{ .Prev.URL }}">&lt;&nbsp;上一页</a>{{ else }}<span class="off">&lt;&nbsp;上一页</span>{{ end }}
+  {{ range .Pagers }}
+    {{ if eq .PageNumber $.PageNumber }}<span class="current">{{ .PageNumber }}</span>{{ else }}<a href="{{ .URL }}">{{ .PageNumber }}</a>{{ end }}
+  {{ end }}
+  {{ if .HasNext }}<a href="{{ .Next.URL }}">下一页&nbsp;&gt;</a>{{ else }}<span class="off">下一页&nbsp;&gt;</span>{{ end }}
+</div>
+{{ end }}

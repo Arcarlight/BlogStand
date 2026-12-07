@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=800">
+<title>{{ if eq .Kind "section" }}{{ site.Params.filoblog.title }}{{ else }}{{ .Title }}｜{{ site.Params.filoblog.title }}{{ end }}</title>
+<link rel="stylesheet" href="{{ "filoblog/filoblog.css" | relURL }}">
+</head>
+<body>
+<div class="page">
+  {{ partial "filoblog-exhead.html" . }}
+  {{ partial "filoblog-header.html" . }}
+  <div class="cols">
+    <div class="col-left">{{ partial "filoblog-side.html" . }}</div>
+    <div class="col-main"><div id="RIGHT">{{ block "main" . }}{{ end }}</div></div>
+  </div>
+</div>
+</body>
+</html>
