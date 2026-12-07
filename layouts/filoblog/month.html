@@ -1,8 +1,11 @@
 {{ define "main" }}
 {{ $ym := .Params.ym }}
 {{ $sec := site.GetPage "section" "filoblog" }}
-{{ $pages := where $sec.RegularPages "Params.ym" $ym }}
-{{ $pages = where $pages "Params.kind" "day" }}
+{{ $pages := slice }}
+{{ range where $sec.RegularPages "Params.noFeed" "!=" true }}
+  {{ $dd := .Date }}{{ with .Params.d }}{{ $dd = time . }}{{ end }}
+  {{ if eq ($dd.Format "200601") $ym }}{{ $pages = $pages | append . }}{{ end }}
+{{ end }}
 {{ range partial "filoblog-sorted.html" $pages }}{{ partial "filoblog-entry.html" . }}{{ end }}
 <div class="pager roam"><a href="{{ "filoblog/" | relURL }}">返回日记站</a></div>
 {{ end }}

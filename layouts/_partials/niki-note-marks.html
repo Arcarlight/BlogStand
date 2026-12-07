@@ -1,0 +1,22 @@
+{{- /* 日记页：某天写了小记，就在那天的日期后面挂一个 ※小记有※ 的跳转。
+      小记在 content/filoblog/notes/，front matter 里带 note: true。 */ -}}
+{{- $c := .Content -}}
+{{- $base := "" -}}
+{{- with .File }}{{ $base = .ContentBaseName }}{{ end -}}
+{{- if hasPrefix $base "niki_" -}}
+  {{- $ym := substr $base 5 6 -}}
+  {{- $map := dict -}}
+  {{- range where site.RegularPages "Params.note" true -}}
+    {{- $dt := .Date.Format "20060102" -}}
+    {{- if hasPrefix $dt $ym -}}
+      {{- $mmdd := substr $dt 4 4 -}}
+      {{- if not (index $map $mmdd) -}}
+        {{- $map = merge $map (dict $mmdd .RelPermalink) -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- range $mmdd, $url := $map -}}
+    {{- $c = replaceRE (printf `(<span id="%s">[^<]*</span>)</h2>` $mmdd) (printf `$1 ※<a class="fb-note-mark" href="%s">小记有</a>※</h2>` $url) $c -}}
+  {{- end -}}
+{{- end -}}
+{{- $c | safeHTML -}}

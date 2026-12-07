@@ -21,8 +21,10 @@
   {{- $nextYM := ($first.AddDate 0 1 0).Format "200601" }}
   {{- $links := dict }}
   {{- range $entries }}
-    {{- if and (eq .Params.kind "day") (eq .Params.ym $ym) }}
-      {{- $links = merge $links (dict (strings.TrimLeft "0" (substr .Params.d 8 2)) .RelPermalink) }}
+    {{- $dd := .Date }}
+    {{- with .Params.d }}{{ $dd = time . }}{{ end }}
+    {{- if eq ($dd.Format "200601") $ym }}
+      {{- $links = merge $links (dict ($dd.Format "2") .RelPermalink) }}
     {{- end }}
   {{- end }}
 

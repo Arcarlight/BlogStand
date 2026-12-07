@@ -3119,3 +3119,14 @@ body.res-lb-open { overflow: hidden; }
   .res-lb { padding: 10px; }
   .res-lb-box { max-height: 94vh; }
 }
+
+/* ---------- 日记页：当天的「小记」跳转标记 ---------- */
+.fb-note-mark {
+  font-size: 0.82em;
+  color: #b23b52;
+  text-decoration: none;
+  border-bottom: 1px dotted #b23b52;
+  margin-left: 6px;
+  white-space: nowrap;
+}
+.fb-note-mark:hover { color: #e05a72; border-bottom-style: solid; }

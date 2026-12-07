@@ -437,6 +437,10 @@ async function buildTree() {
   const niki = (await listDir('content/niki')).filter(isMd).sort();
   tree.push({ group: '日记', kind: 'content', files: niki });
 
+  // 小记（子站 /filoblog/ 里的碎碎念）：一天一条，标题可留空
+  const notes = (await listDir('content/filoblog/notes')).filter(isMd).sort().reverse();
+  tree.push({ group: '小记', kind: 'content', files: notes });
+
   tree.push({ group: '站点设置', kind: 'config', files: ['hugo.toml'] });
 
   tree.push({
@@ -859,6 +863,18 @@ function todayLocal() {
   const d = new Date();
   const p = (n) => String(n).padStart(2, '0');
   return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+}
+
+/** 带时刻的本地时间（+08:00 这类偏移），小记的 date 用它：
+    同一天写两篇时，Hugo 靠时刻排先后。 */
+function nowLocalIso() {
+  const d = new Date();
+  const p = (n) => String(n).padStart(2, '0');
+  const off = -d.getTimezoneOffset();
+  const sign = off >= 0 ? '+' : '-';
+  const oh = p(Math.floor(Math.abs(off) / 60));
+  const om = p(Math.abs(off) % 60);
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}:00${sign}${oh}:${om}`;
 }
 
 /** 数据文件的内容指纹。面板读的时候带回给前端，保存时再比对：
@@ -2600,6 +2616,18 @@ async function handle(req, res, url) {
       rel = `content/niki/${clean}.md`;
       const tmpl = diaryTemplate(y, mo, { headImage: headImage || '' });
       body = `---\ntitle: "${title}"\ndate: ${y}-${String(mo).padStart(2, '0')}-01\ndraft: ${draftFlag}\ndescription: ""\n---\n\n${tmpl}`;
+    } else if (kind === 'note') {
+      // 小记：进子站 /filoblog/，不进主站任何列表。标题可空 —— 不写 title 时
+      // 子站那一栏就不出标题行，日期条下面直接是正文。
+      rel = `content/filoblog/notes/${clean}.md`;
+      const t = String(title || '').trim().replace(/"/g, '\\"');
+      body = '---\n'
+        + (t ? `title: "${t}"\n` : '')
+        + `date: ${String(date || todayLocal()).slice(0, 10)}T${nowLocalIso().slice(11)}\n`
+        + 'tags: ["碎碎念"]\n'
+        + 'note: true\n'
+        + `draft: ${draftFlag}\n`
+        + '---\n\n在这里写小记。\n';
     } else {
       rel = `content/${clean}.md`;
       body = `---\ntitle: "${title}"\ndraft: ${draftFlag}\ndescription: ""\n---\n\n在这里写内容。\n`;
