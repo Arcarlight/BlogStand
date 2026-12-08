@@ -65,6 +65,13 @@
     </div>
   </div>
 
+  <div class="daily">
+    <img src="{{ "filoblog/img/daily.jpg" | relURL }}" width="180" height="120" alt="">
+    <div class="cap">四月的麦田，一棵梨树</div>
+  </div>
+
+  {{ partial "filoblog-ad.html" (dict "file" hugo.Data.filoblog_ads.side_a "skin" "side") }}
+
   <div class="mn">
     <div class="mn-ttl">分类</div>
     <div class="mn-body">
@@ -110,6 +117,8 @@
     </div>
   </div>
 
+  {{ partial "filoblog-ad.html" (dict "file" hugo.Data.filoblog_ads.side_b "skin" "side") }}
+
 </div>
 
 <div class="skin-footer">
@@ -117,5 +126,5 @@
     <a href="{{ "filoblog/" | relURL }}"><img src="{{ "filoblog/filo-logo.png" | relURL }}" width="150" height="46" alt="filoblog"></a>
     <div class="banner-sub">返回 filoblog 首页</div>
   </div>
-  <div class="xml"><a href="{{ "filoblog/hoshi/index.xml" | relURL }}">XML</a> | <a href="{{ "filoblog/hoshi/index.xml" | relURL }}">ATOM</a><br><br>skin by <a href="{{ "filoblog/" | relURL }}">filo</a></div>
+  <div class="xml"><a href="{{ "filoblog/hoshi/index.xml" | relURL }}">XML</a> | <a href="{{ "filoblog/hoshi/index.xml" | relURL }}">ATOM</a><br><br>skin by <a href="{{ "filoblog/" | relURL }}">filo</a><br><a href="{{ "filoblog/credits/" | relURL }}">クレジット</a></div>
 </div>

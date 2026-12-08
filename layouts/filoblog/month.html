@@ -9,5 +9,6 @@
   {{ end }}
 {{ end }}
 {{ range partial "filoblog-sorted.html" $pages }}{{ partial "filoblog-entry.html" . }}{{ end }}
+{{ partial "filoblog-ad.html" (dict "file" hugo.Data.filoblog_ads.blog_top) }}
 <div class="pager roam"><a href="{{ printf "filoblog/%s/" $blog | relURL }}">返回日记站</a></div>
 {{ end }}

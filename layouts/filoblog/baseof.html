@@ -9,6 +9,13 @@
 <body>
 <div class="page">
   {{ partial "filoblog-exhead.html" . }}
+  {{- $blog := .Params.blog | default "hoshi" }}
+  {{- if eq $blog "hoshi" }}
+  <div class="hdr-banner">
+    <img src="{{ "filoblog/img/header.jpg" | relURL }}" width="754" height="140" alt="">
+    <span class="cap">六月的天空</span>
+  </div>
+  {{- end }}
   {{ partial "filoblog-header.html" . }}
   <div class="cols">
     <div class="col-left">{{ block "left" . }}{{ partial "filoblog-side.html" . }}{{ end }}</div>

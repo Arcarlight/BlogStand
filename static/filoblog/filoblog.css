@@ -183,11 +183,14 @@ body.fb-portal {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: linear-gradient(#ffffff, #eaf1f8);
+  background: #dfeaf4 url(img/hero.jpg) center center no-repeat;
+  background-size: cover;
   border: 1px solid #cfd9e3;
   padding: 18px 22px;
   margin-bottom: 16px;
 }
+.fbp-hero-txt { background: rgba(255,255,255,.88); border: 1px solid #cfd9e3; padding: 10px 14px; }
+.fbp-hero-cta { background: rgba(255,255,255,.88); border: 1px solid #cfd9e3; padding: 10px 16px; text-align: center; }
 .fbp-hero h1 { margin: 0 0 4px; font-size: 17px; color: #2b4664; letter-spacing: 1px; }
 .fbp-hero p { margin: 0; font-size: 12px; color: #66788c; }
 .fbp-btn-big {
@@ -324,3 +327,59 @@ body.fb-portal {
 .mn-sep { border-top: 1px dotted #cfc9d2; margin: 8px 0 6px; }
 .mn-back { color: #a5307b; }
 .mn-back:hover { color: #d35400; }
+
+
+/* ============================================================
+   照片头图 / 假广告位（2013 年那种）
+   ============================================================ */
+
+/* 博客顶部的照片横幅 */
+.hdr-banner { position: relative; margin: 8px 0 0; }
+.hdr-banner img { display: block; width: 754px; height: 140px; border: 0; }
+.hdr-banner .cap {
+  position: absolute; right: 9px; bottom: 9px;
+  font: 9px/1.5 Verdana, sans-serif; color: #fff; letter-spacing: 1px;
+  text-shadow: 0 0 3px #000, 0 0 3px #000, 0 0 4px #000;
+}
+
+/* 主栏的广告带：一条点线夹着的浅灰条，和当年的外链广告一样 */
+.fb-ad {
+  margin: 16px 0; padding: 7px 0 4px;
+  background: #F6F6F3;
+  border-top: 1px dotted #CFCFC9;
+  border-bottom: 1px dotted #CFCFC9;
+  text-align: center; line-height: 0;
+}
+.fb-ad img { border: 0; }
+.fb-ad .lbl {
+  display: block; padding: 3px 5px 0;
+  font: 8px/1.5 Verdana, sans-serif; color: #B4B4AE;
+  letter-spacing: 1px; text-align: right;
+}
+
+/* 侧栏的小广告（200×40） */
+.side-ad { margin: 18px 0; text-align: center; line-height: 0; }
+.side-ad img { border: 0; }
+.side-ad .lbl {
+  display: block; padding-top: 3px;
+  font: 8px/1.5 Verdana, sans-serif; color: #B4B4AE;
+  letter-spacing: 1px; text-align: center;
+}
+
+/* 侧栏「今日の一枚」 */
+.daily {
+  width: 192px; margin-bottom: 18px; background: #fff;
+  border-top: 1px solid #F5F5F4; border-left: 1px solid #F5F5F4;
+  border-right: 1px solid #BAB7AD; border-bottom: 1px solid #BAB7AD;
+}
+.daily img { display: block; width: 180px; height: 120px; margin: 6px; border: 0; }
+.daily .cap { padding: 0 6px 7px; font-size: 9px; color: #777; text-align: center; line-height: 1.5; }
+
+
+/* ---------- クレジットページ ---------- */
+.fbp-page { background: #fff; border: 1px solid #d9dde2; padding: 18px 22px; }
+.fbp-page-h1 { margin: 0 0 4px; font-size: 16px; color: #2b4664; }
+.fbp-page-lead { font-size: 11px; color: #55606c; line-height: 1.8; }
+.fbp-credits { margin: 0; padding-left: 18px; font-size: 11px; color: #55606c; line-height: 1.7; }
+.fbp-credits li { margin-bottom: 10px; }
+.fbp-credits .q { color: #8a97a5; font-family: Verdana; font-size: 10px; }

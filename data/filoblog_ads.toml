@@ -1,0 +1,19 @@
+# filoblog 的假广告位。
+# 图片在 static/filoblog/ad/ 下，尺寸写在文件名里（-468x60.png），模板会自己解析。
+# 全部做成「不点」的：点了跳到空链接比不点更烦。
+
+# ---- 博客（星虹巢日记站） ----
+blog_top  = "magnezone-police-468x60.png"   # 主栏顶部
+blog_foot = "noivern-air-468x60.png"        # 日记列表之后（赞助商位）
+side_a    = "pelipper-post-180x40.png"      # 侧栏，日历下面
+side_b    = "klefki-locksmith-180x40.png"   # 侧栏，链接之后
+
+# ---- 平台门户 ----
+portal_a      = "uxie-search-320x100.png"         # 新着記事の下
+portal_b      = "audino-medical-320x100.png"      # 注目のブログの下
+portal_c      = "whiscash-quake-468x60.png"       # 主栏最下面
+portal_side_a = "trapinch-civil-200x40.png"       # 侧栏
+portal_side_b = "gothitelle-fortune-200x40.png"   # 侧栏
+# ---- 没用上、留着备用的 ----
+# azelf-denki-200x40.png / dialga-clock-200x40.png / jirachi-mail-320x100.png
+# 想换随时把上面某个值改成它们就行。

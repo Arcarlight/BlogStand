@@ -43,6 +43,8 @@
       {{ end }}
     </table>
 
+    {{ partial "filoblog-ad.html" (dict "file" hugo.Data.filoblog_ads.portal_a) }}
+
     <h2 class="fbp-h2" id="rank"><img src="{{ "filoblog/icons/diamond.png" | relURL }}" width="16" height="16" alt="">注目のブログ</h2>
     <div class="fbp-cards">
       {{ range $p.blogs }}
@@ -61,10 +63,8 @@
       </div>
     </div>
 
-    <div class="fbp-adbox">
-      <div class="fbp-ad-title">広告</div>
-      <div class="fbp-ad-body">ここに広告が入ります（320×100）</div>
-    </div>
+    {{ partial "filoblog-ad.html" (dict "file" hugo.Data.filoblog_ads.portal_b) }}
+    {{ partial "filoblog-ad.html" (dict "file" hugo.Data.filoblog_ads.portal_c) }}
   </div>
 
   <div class="fbp-side">
@@ -79,6 +79,8 @@
         <div class="fbp-mini"><a href="{{ "filoblog/login/" | relURL }}">会員登録はこちら</a></div>
       </div>
     </div>
+
+    {{ partial "filoblog-ad.html" (dict "file" hugo.Data.filoblog_ads.portal_side_a "skin" "side") }}
 
     <div class="fbp-box" id="cat">
       <div class="fbp-box-t">カテゴリ</div>
@@ -101,6 +103,8 @@
         {{ end }}
       </div>
     </div>
+
+    {{ partial "filoblog-ad.html" (dict "file" hugo.Data.filoblog_ads.portal_side_b "skin" "side") }}
 
     <div class="fbp-box">
       <div class="fbp-box-t">運営</div>

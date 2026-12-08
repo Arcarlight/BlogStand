@@ -1,0 +1,17 @@
+{{- /* 一条假广告。
+       参数 .file = static/filoblog/ad/ 下的文件名（尺寸写在文件名里）
+            .skin = "side" 用于侧栏，其余走主栏那条灰带。 */ -}}
+{{- $file := .file -}}
+{{- $skin := .skin | default "band" -}}
+{{- $w := "" -}}
+{{- $h := "" -}}
+{{- with findRESubmatch `-([0-9]+)x([0-9]+)\.png$` $file 1 -}}
+  {{- $w = index (index . 0) 1 -}}
+  {{- $h = index (index . 0) 2 -}}
+{{- end -}}
+{{- $src := printf "filoblog/ad/%s" $file | relURL -}}
+{{- if eq $skin "side" -}}
+<div class="side-ad"><img src="{{ $src }}" width="{{ $w }}" height="{{ $h }}" alt="" loading="lazy"><span class="lbl">広告</span></div>
+{{- else -}}
+<div class="fb-ad"><img src="{{ $src }}" width="{{ $w }}" height="{{ $h }}" alt="" loading="lazy"><span class="lbl">広告</span></div>
+{{- end -}}

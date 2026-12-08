@@ -1,7 +1,9 @@
 {{ define "main" }}
 {{ $pages := partial "filoblog-blogpages.html" "hoshi" }}
 {{ $pages = where $pages "Params.noFeed" "!=" true }}
+{{ partial "filoblog-ad.html" (dict "file" hugo.Data.filoblog_ads.blog_top) }}
 {{ $p := .Paginate (partial "filoblog-sorted.html" $pages) 8 }}
 {{ range $p.Pages }}{{ partial "filoblog-entry.html" . }}{{ end }}
 {{ partial "filoblog-pager.html" $p }}
+{{ partial "filoblog-ad.html" (dict "file" hugo.Data.filoblog_ads.blog_foot) }}
 {{ end }}
