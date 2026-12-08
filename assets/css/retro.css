@@ -3148,3 +3148,20 @@ button.action-btn.pop { animation: clapPop .32s ease; }
   40% { transform: scale(1.14); }
   100% { transform: scale(1); }
 }
+
+/* ---------- 日记页里直接展开的小记 ---------- */
+.day-note {
+  margin: 4px 0 18px;
+  padding: 8px 12px 10px;
+  background: #f7f4ec;
+  border: 1px dashed #d9cfb8;
+  border-left: 4px solid #d8b877;
+}
+.day-note-h {
+  font-size: 12px;
+  color: #8a6d34;
+  margin-bottom: 6px;
+}
+.day-note-h a { color: #a5761f; }
+.day-note p:first-child { margin-top: 0; }
+.day-note p:last-child { margin-bottom: 0; }

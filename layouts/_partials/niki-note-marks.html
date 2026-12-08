@@ -1,22 +1,60 @@
-{{- /* 日记页：某天写了小记，就在那天的日期后面挂一个 ※小记有※ 的跳转。
-      小记在 content/filoblog/notes/，front matter 里带 note: true。 */ -}}
+{{- /* 日记页里处理「小记」：
+       ① 那天有日记 → 在日期后面挂一个 ※小记有※ 的跳转；
+       ② 那天没日记、只有小记 → 把小记整段插进那个日期下面，按日期排好。
+       小记在 content/filoblog/hoshi/notes/，front matter 带 note: true。 */ -}}
 {{- $c := .Content -}}
 {{- $base := "" -}}
 {{- with .File }}{{ $base = .ContentBaseName }}{{ end -}}
+
 {{- if hasPrefix $base "niki_" -}}
   {{- $ym := substr $base 5 6 -}}
-  {{- $map := dict -}}
+
+  {{- /* 这一页里已经有哪些日子 */ -}}
+  {{- $diary := slice -}}
+  {{- range findRE `<span id="\d{4}"` $c -}}
+    {{- $diary = $diary | append (replaceRE `[^0-9]` "" .) -}}
+  {{- end -}}
+
+  {{- /* 这个月的小记，按日期升序 */ -}}
+  {{- $notes := slice -}}
   {{- range where site.RegularPages "Params.note" true -}}
-    {{- $dt := .Date.Format "20060102" -}}
-    {{- if hasPrefix $dt $ym -}}
-      {{- $mmdd := substr $dt 4 4 -}}
-      {{- if not (index $map $mmdd) -}}
-        {{- $map = merge $map (dict $mmdd .RelPermalink) -}}
+    {{- if eq (.Date.Format "200601") $ym }}{{ $notes = $notes | append . }}{{ end -}}
+  {{- end -}}
+  {{- $notes = sort $notes "Date" "asc" -}}
+
+  {{- range $notes -}}
+    {{- $d := .Date -}}
+    {{- $mmdd := $d.Format "0102" -}}
+    {{- $url := .RelPermalink -}}
+    {{- $title := .Title -}}
+
+    {{- if in $diary $mmdd -}}
+      {{- /* ① 有日记：只在日期后面加标记 */ -}}
+      {{- $c = replaceRE (printf `(<span id="%s">[^<]*</span>)</h2>` $mmdd) (printf `$1 ※<a class="fb-note-mark" href="%s">小记有</a>※</h2>` $url) $c -}}
+    {{- else -}}
+      {{- /* ② 没日记：把整段小记插到这个日期该在的位置 */ -}}
+      {{- $label := printf "%d月 %d日" $d.Month $d.Day -}}
+      {{- $head := "" -}}
+      {{- $body := "" -}}
+      {{- if $title -}}
+        {{- $body = printf "<div class=\"day-note-h\">※ <a href=\"%s\">小记</a>：<b>%s</b></div>" $url $title -}}
+      {{- else -}}
+        {{- $body = printf "<div class=\"day-note-h\">※ <a href=\"%s\">小记</a></div>" $url -}}
+      {{- end -}}
+      {{- $block := printf "<h2><span id=\"%s\">%s</span></h2>\n<div class=\"day-note\">%s\n%s\n</div>\n" $mmdd $label $body .Content -}}
+
+      {{- /* 找「下一个有日记的日子」，插在它前面；没有就接在页面末尾 */ -}}
+      {{- $target := "" -}}
+      {{- range $diary -}}
+        {{- if gt . $mmdd -}}{{ if or (eq $target "") (lt . $target) }}{{ $target = . }}{{ end }}{{- end -}}
+      {{- end -}}
+      {{- if $target -}}
+        {{- $h := index (findRE (printf `<h2[^>]*><span id="%s">[^<]*</span></h2>` $target) $c 1) 0 -}}
+        {{- $c = replace $c $h (printf "%s%s" $block $h) -}}
+      {{- else -}}
+        {{- $c = printf "%s\n%s" $c $block -}}
       {{- end -}}
     {{- end -}}
-  {{- end -}}
-  {{- range $mmdd, $url := $map -}}
-    {{- $c = replaceRE (printf `(<span id="%s">[^<]*</span>)</h2>` $mmdd) (printf `$1 ※<a class="fb-note-mark" href="%s">小记有</a>※</h2>` $url) $c -}}
   {{- end -}}
 {{- end -}}
 {{- $c | safeHTML -}}
