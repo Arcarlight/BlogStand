@@ -5,9 +5,9 @@
 
   <h2 class="fbp-h2">写真</h2>
   <ul class="fbp-credits">
-    <li>六月的天空（博客头图）<br><span class="q">Cumulus congestus Cumulus mediocris and Altostratus undulatus 74 Sunbury St Geebeng L1000939.jpg</span><br>John Robert McPherson ／ CC0 ／ <a href="https://commons.wikimedia.org/wiki/File:Cumulus_congestus_Cumulus_mediocris_and_Altostratus_undulatus_74_Sunbury_St_Geebeng_L1000939.jpg">Wikimedia Commons</a></li>
-    <li>湖与雪山（门户头图）<br><span class="q">Mount Shasta, Lake Siskiyou, SW view.jpg</span><br>Radomianin ／ CC BY-SA 4.0 ／ <a href="https://commons.wikimedia.org/wiki/File:Mount_Shasta,_Lake_Siskiyou,_SW_view.jpg">Wikimedia Commons</a></li>
-    <li>四月的麦田（侧栏「今日の一枚」）<br><span class="q">Neudenau - Herbolzheim - Felder, grasiger Weg und Birnbaum im April (1.3).jpg</span><br>Roman Eisele ／ CC BY-SA 4.0 ／ <a href="https://commons.wikimedia.org/wiki/File:Neudenau_-_Herbolzheim_-_Felder,_grasiger_Weg_und_Birnbaum_im_April_(1.3).jpg">Wikimedia Commons</a></li>
+    {{ range hugo.Data.filoblog_credits.photo }}
+    <li>{{ .use }}<br><span class="q">{{ .title }}</span><br>{{ .author }} ／ {{ .lic }} ／ <a href="{{ .url }}">Wikimedia Commons</a></li>
+    {{ end }}
   </ul>
 
   <h2 class="fbp-h2">キャラクター素材</h2>
