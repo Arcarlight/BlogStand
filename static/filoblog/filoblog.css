@@ -319,3 +319,8 @@ body.fb-portal {
 .post-clap button:hover { background: linear-gradient(#fffdf5, #fdf0d4); border-color: #d8b877; }
 .post-clap button .clap-n { margin-left: 6px; font-weight: bold; color: #b26a1a; }
 .post-clap button.pop { animation: clapPop .32s ease; }
+
+/* 侧栏底部：回到主站 */
+.mn-sep { border-top: 1px dotted #cfc9d2; margin: 8px 0 6px; }
+.mn-back { color: #a5307b; }
+.mn-back:hover { color: #d35400; }

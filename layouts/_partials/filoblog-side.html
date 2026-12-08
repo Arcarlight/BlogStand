@@ -100,6 +100,8 @@
       {{- range $i, $l := hugo.Data.links.items }}{{ if lt $i 6 }}
       <a href="{{ $l.url }}">{{ $l.name }}</a><br>
       {{- end }}{{ end }}
+      <div class="mn-sep"></div>
+      <a class="mn-back" href="{{ "/" | relURL }}">★ 返回星虹巢</a>
     </div>
   </div>
 
