@@ -383,3 +383,18 @@ body.fb-portal {
 .fbp-credits { margin: 0; padding-left: 18px; font-size: 11px; color: #55606c; line-height: 1.7; }
 .fbp-credits li { margin-bottom: 10px; }
 .fbp-credits .q { color: #8a97a5; font-family: Verdana; font-size: 10px; }
+
+/* ---------- 会社概要 / 利用規約 之类的内容页 ---------- */
+.fbp-page h2 {
+  margin: 24px 0 10px; padding: 4px 0 4px 8px;
+  font-size: 13px; color: #2b4664;
+  border-left: 4px solid #d35400; border-bottom: 1px solid #d9dde2;
+  background: #fff;
+}
+.fbp-page h3 { margin: 16px 0 6px; font-size: 12px; color: #2b4664; }
+.fbp-page p, .fbp-page li { font-size: 11px; line-height: 1.95; color: #55606c; }
+.fbp-page ol, .fbp-page ul { padding-left: 22px; margin: 6px 0; }
+.fbp-page table { width: 100%; border-collapse: collapse; font-size: 11px; background: #fff; margin: 6px 0 4px; }
+.fbp-page th, .fbp-page td { border: 1px solid #d9dde2; padding: 6px 9px; text-align: left; vertical-align: top; line-height: 1.7; }
+.fbp-page th { background: #f4f7fa; color: #2b4664; width: 148px; font-weight: bold; }
+.fbp-page .meta { font-size: 10px; color: #9aa5b1; }

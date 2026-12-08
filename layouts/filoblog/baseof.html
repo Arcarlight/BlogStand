@@ -11,10 +11,17 @@
   {{ partial "filoblog-exhead.html" . }}
   {{- $blog := .Params.blog | default "hoshi" }}
   {{- if eq $blog "hoshi" }}
-  <div class="hdr-banner">
-    <img src="{{ "filoblog/img/header.jpg" | relURL }}" width="754" height="140" alt="">
-    <span class="cap">六月的天空</span>
-  </div>
+  {{- /* 月份对应一套头图，每月两张，按日期奇偶挑一张。
+         日期来源依次是 params.d、params.ym、.Date，最后才用今天。
+         月份和日期一律用 Format 取字符串，不做 int 转换（"08" 会被当成八进制）。 */}}
+  {{- $mstr := "" }}
+  {{- $dstr := "02" }}
+  {{- with .Params.d }}{{ $t := time . }}{{ $mstr = $t.Format "01" }}{{ $dstr = $t.Format "02" }}{{ end }}
+  {{- if not $mstr }}{{ with .Params.ym }}{{ $mstr = substr . 4 2 }}{{ end }}{{ end }}
+  {{- if not $mstr }}{{ if not .Date.IsZero }}{{ $mstr = .Date.Format "01" }}{{ $dstr = .Date.Format "02" }}{{ end }}{{ end }}
+  {{- if not $mstr }}{{ $n := partial "now-cn.html" . }}{{ $mstr = $n.Format "01" }}{{ $dstr = $n.Format "02" }}{{ end }}
+  {{- $pick := cond (in "13579" (substr $dstr 1 1)) "b" "a" }}
+  <div class="hdr-banner"><img src="{{ printf "filoblog/img/h/%s%s.jpg" $mstr $pick | relURL }}" width="754" height="140" alt=""></div>
   {{- end }}
   {{ partial "filoblog-header.html" . }}
   <div class="cols">
