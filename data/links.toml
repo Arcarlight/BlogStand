@@ -14,6 +14,11 @@
   desc = "来自古早的沙漠蜻蜓粉丝俱乐部的 Banner"
 
 [[items]]
+  name = "虹星的 Filoblog"
+  url = "https://arcarlight.github.io/BlogStand/filoblog/hoshi/"
+  desc = "简易阅读版日记站，2013 年老博客的样子"
+
+[[items]]
   name = "虹星的 X"
   url = "https://x.com/HoshiStarlightA"
   desc = "日常摸鱼与作品发布"

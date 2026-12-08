@@ -97,9 +97,14 @@
 
     <div class="mn-ttl">链接</div>
     <div class="mn-body">
-      {{- range $i, $l := hugo.Data.links.items }}{{ if lt $i 6 }}
-      <a href="{{ $l.url }}">{{ $l.name }}</a><br>
-      {{- end }}{{ end }}
+      {{- $n := 0 }}
+      {{- range $l := hugo.Data.links.items }}
+        {{- /* 指向子站自己的那条不用重复列 */}}
+        {{- if and (lt $n 6) (not (in $l.url "filoblog")) }}
+          <a href="{{ $l.url }}">{{ $l.name }}</a><br>
+          {{- $n = add $n 1 }}
+        {{- end }}
+      {{- end }}
       <div class="mn-sep"></div>
       <a class="mn-back" href="{{ "/" | relURL }}">★ 返回星虹巢</a>
     </div>
