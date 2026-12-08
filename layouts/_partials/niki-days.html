@@ -48,6 +48,16 @@
   {{- end -}}
 {{- end -}}
 
+{{- /* 只有小记、没有日记的日子，也算「这天有内容」。
+       小记的 front matter 带 note: true，日期按 note 自己的 date 算。
+       同一天既有日记又有小记时会多一条，日历表取最后一条 —— 锚点 ID 一样，没影响。 */ -}}
+{{- $ym := printf "%04d%02d" $year $month -}}
+{{- range where site.RegularPages "Params.note" true -}}
+  {{- if eq (.Date.Format "200601") $ym -}}
+    {{- $days = $days | append (dict "d" (int (.Date.Format "2")) "id" (.Date.Format "0102")) -}}
+  {{- end -}}
+{{- end -}}
+
 {{- /* 和名标语：三种来源，按顺序找
        1) front matter 里写了 tagline 就用它（最明确）
        2) 日历短代码下面紧跟的那一行 <b>/<strong>（现在各月的写法：和名 + 三句）
