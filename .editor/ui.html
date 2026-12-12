@@ -56,11 +56,16 @@
   #credits a{color:var(--accent);text-decoration:none}
   #credits a:hover{text-decoration:underline}
   #work{flex:1;display:flex;flex-direction:column;min-width:0}
-  /* gap / padding 从 6/9 收到 5/7：2026-10-22 把「着色 / 弱化标签 / 图片宽度」
-     收进「更多」菜单后，实测主栏还差 31px 才不换行（1008 可用 / 1039 需要），
-     所以再把手缝收紧一点。宁可挤一点，也不要让工具栏变成两行把编辑区顶上推。 */
-  #toolbar{display:flex;align-items:center;gap:3px;padding:6px 8px;background:var(--panel);border-bottom:1px solid var(--line);flex-wrap:wrap}
-  #toolbar button{flex:none;padding:3px 4px}
+  /* 工具条要在一行里塞下全部按钮（站长：「不用换行」）。
+     2026-10-22 把「着色 / 弱化标签 / 图片宽度」收进「更多」菜单，2026-12 又去掉了
+     几个按钮的文字、把 gap 收到 2px、左右 padding 收到 7px —— 现在 1000px 宽
+     的窗口刚好一行。再往里加按钮之前先量一遍（改完拿 --dump-dom 量 getBoundingClientRect
+     最省事，别靠眼睛估）。 */
+  #toolbar{display:flex;align-items:center;gap:2px;padding:6px 7px;background:var(--panel);border-bottom:1px solid var(--line);flex-wrap:wrap}
+  /* 按钮一律定高：带文字的按钮会被文字的行高撑到 29px，只有图标的（插入日期 /
+     引用 / 心声 …）只有 24px —— 一排站下来底边是锯齿，站长一眼就看出来了。
+     定死 28px 之后两边一样高，图标靠 align-items:center 自己居中。 */
+  #toolbar > button{flex:none;padding:0 4px;height:28px;box-sizing:border-box;line-height:1;gap:4px}
   /* 工具栏一旦换行，行高会由「行内最高的元素」决定，而 align-items:center 又让
      按钮在自己的行里垂直居中 —— 于是按钮被架空在一个比它高的行盒子里，
      投影就画在那个大盒子上，看着像「阴影被拉长了」。
@@ -352,7 +357,7 @@
   /* ---------- 工具栏的格式按钮 ---------- */
   .grp-label{color:var(--dim);font-size:12px;white-space:nowrap;display:inline-flex;align-items:center;gap:5px}
   #toolbar .sep{width:1px;height:18px;background:var(--line);margin:0 1px}
-  #toolbar button.fmt{padding:3px 4px;line-height:1.4}
+  #toolbar button.fmt{padding:0 4px;line-height:1}
   #toolbar button.fmt.on{background:#dcebfa;border-color:var(--accent);color:var(--accent)}
   #imgWidthSel{font:inherit;padding:3px 6px;border:1px solid var(--line);border-radius:4px;background:#fff}
 
