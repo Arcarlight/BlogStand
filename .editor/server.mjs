@@ -884,6 +884,81 @@ function hashText(text) {
   return crypto.createHash('sha1').update(String(text || ''), 'utf8').digest('hex').slice(0, 16);
 }
 
+/* ------------------------------------------------------------
+   标签：把「已有哪些标签」摆出来给站长点
+   ------------------------------------------------------------
+   站里两处地方有标签：
+     · 文章 / 小记的 front matter：tags: ["..."]（博客、小记、单页都用这个）
+     · 日记的每日标签：data/filoblog_days.toml，键是日期
+   以前只能手打 / 手改 TOML，看不到已经用过哪些词，所以这里把两处都读出来。
+   ------------------------------------------------------------ */
+const DAY_TAGS_FILE = 'data/filoblog_days.toml';
+const DAY_TAG_LINE = /^"([0-9]{4}-[0-9]{2}-[0-9]{2})"\s*=\s*\[(.*?)\]\s*$/;
+
+/** 递归列出 content/ 下的 .md */
+async function walkContentMd(rel = 'content', out = []) {
+  let ents = [];
+  try {
+    ents = await fsp.readdir(safePath(rel), { withFileTypes: true });
+  } catch {
+    return out;
+  }
+  for (const e of ents) {
+    const r = rel + '/' + e.name;
+    if (e.isDirectory()) await walkContentMd(r, out);
+    else if (/\.md$/i.test(e.name)) out.push(r);
+  }
+  return out;
+}
+
+/** data/filoblog_days.toml -> { '2026-07-03': ['碎碎念', ...] } */
+function parseDayTags(text) {
+  const out = {};
+  for (const line of String(text).split(/\r?\n/)) {
+    const m = line.match(DAY_TAG_LINE);
+    if (!m) continue;
+    out[m[1]] = [...m[2].matchAll(/"([^"]*)"/g)].map((x) => x[1]);
+  }
+  return out;
+}
+
+/** 写回某一天的标签；空数组 = 删掉这一行（就回到默认的「日记」） */
+function writeDayTags(text, date, tags) {
+  const lines = String(text).split(/\r?\n/);
+  const idx = lines.findIndex((l) => /^\[days\]\s*$/.test(l));
+  if (idx < 0) throw new Error('data/filoblog_days.toml 里找不到 [days] 段');
+  const head = lines.slice(0, idx + 1);
+  const entries = new Map();
+  const tail = [];
+  let inBlock = true;
+  for (const line of lines.slice(idx + 1)) {
+    const m = inBlock ? line.match(DAY_TAG_LINE) : null;
+    if (m) {
+      entries.set(m[1], [...m[2].matchAll(/"([^"]*)"/g)].map((x) => x[1]));
+      continue;
+    }
+    if (inBlock && !line.trim()) continue;          // 段里的空行，重排时统一处理
+    inBlock = false;
+    tail.push(line);
+  }
+  if (tags && tags.length) entries.set(date, tags);
+  else entries.delete(date);
+  const body = [...entries.keys()].sort().map((k) =>
+    '"' + k + '" = [' + (entries.get(k) || []).map((t) => '"' + String(t).replace(/["\\]/g, '') + '"').join(', ') + ']');
+  const out = head.concat(body, tail).join('\n');
+  // 原文件末尾有换行就留着，别把人家的文件尾巴吃掉
+  return /\n$/.test(String(text)) ? out.replace(/\n*$/, '') + '\n' : out;
+}
+
+/** 从一段 front matter 里读出 tags（只认站里实际在用的行内数组写法） */
+function tagsFromFrontMatter(fmText) {
+  const m = String(fmText || '').match(/^tags\s*:\s*\[(.*?)\]\s*$/m);
+  if (!m) return [];
+  return [...m[1].matchAll(/"([^"]*)"|'([^']*)'|([^,\s][^,]*)/g)]
+    .map((x) => (x[1] !== undefined ? x[1] : x[2] !== undefined ? x[2] : x[3]).trim())
+    .filter(Boolean);
+}
+
 /** 取 front matter 之后的正文；没有 front matter 就返回 null */
 function bodyOf(text) {
   const s = String(text || '').replace(/^\uFEFF/, '');
@@ -2588,6 +2663,50 @@ async function handle(req, res, url) {
     const before = await readText(rel).catch(() => '');
     await writeText(rel, touchLastmod(rel, before, text));
     return json(res, 200, { ok: true });
+  }
+
+  /* ---- 标签：列出全部 / 写回 ---- */
+  if (p === '/api/tags' && req.method === 'GET') {
+    const counts = new Map();
+    const bump = (t) => {
+      const s = String(t || '').trim();
+      if (s) counts.set(s, (counts.get(s) || 0) + 1);
+    };
+    // ① 所有带 front matter 的文章 / 小记
+    for (const rel of await walkContentMd()) {
+      let fm = {};
+      try { fm = parseFrontMatter(await readText(rel)); } catch { continue; }
+      const raw = fm.tags;
+      (Array.isArray(raw) ? raw : raw ? [raw] : []).forEach(bump);
+    }
+    // ② 日记的每日标签
+    let days = {};
+    try { days = parseDayTags(await readText(DAY_TAGS_FILE)); } catch { /* 文件没了就算了 */ }
+    for (const arr of Object.values(days)) arr.forEach(bump);
+    bump('日记');                                     // 没写到的日子默认就是这个
+    const all = [...counts.entries()]
+      .map(([t, n]) => ({ t, n }))
+      .sort((a, b) => b.n - a.n || a.t.localeCompare(b.t, 'zh'));
+    return json(res, 200, { all, days });
+  }
+
+  if (p === '/api/tags' && req.method === 'POST') {
+    const { p: rel, tags } = await readBody(req);
+    const clean = (Array.isArray(tags) ? tags : [])
+      .map((t) => String(t).trim()).filter(Boolean).slice(0, 8);
+    const text = await readText(rel);
+    await writeText(rel, setFrontMatter(text, { tags: clean }));
+    return json(res, 200, { ok: true, tags: clean });
+  }
+
+  if (p === '/api/daytags' && req.method === 'POST') {
+    const { date, tags } = await readBody(req);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(date || ''))) throw new Error('日期格式不对: ' + date);
+    const clean = (Array.isArray(tags) ? tags : [])
+      .map((t) => String(t).trim()).filter(Boolean).slice(0, 6);
+    const text = await readText(DAY_TAGS_FILE);
+    await writeText(DAY_TAGS_FILE, writeDayTags(text, date, clean));
+    return json(res, 200, { ok: true, date, tags: clean });
   }
 
   if (p === '/api/new' && req.method === 'POST') {

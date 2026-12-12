@@ -227,6 +227,7 @@
   body.panel #btnApplyWidth,
   body.panel #btnInsertImg,
   body.panel #btnInsertDay,
+  body.panel #btnTags,
   body.panel #toolbar #btnSpecial,
   body.panel #btnMore,
   body.panel #btnToggleDraft{display:none}
@@ -235,6 +236,14 @@
   h2.sec{margin:0 0 4px;font-size:15px;color:var(--accent)}
   p.hint{margin:0 0 16px;color:var(--dim);font-size:12px}
   .field{display:flex;align-items:center;gap:10px;padding:5px 0;border-bottom:1px dashed #e6edf6}
+  .field.col{display:block}
+  /* 标签选择：点一下选中，再点取消 */
+  .tagpick{display:flex;flex-wrap:wrap;gap:6px;padding:7px 0 3px}
+  .tagchip{cursor:pointer;border:1px solid #c3d2e2;background:#f7fafd;color:#44607c;
+    border-radius:12px;padding:2px 10px;font-size:12px;line-height:1.7;font-family:inherit}
+  .tagchip:hover{background:#eef5fc}
+  .tagchip.on{background:#3d6f9e;border-color:#335f88;color:#fff}
+  .tagchip i{font-style:normal;opacity:.55;margin-left:5px;font-size:10px}
   .field label{width:190px;flex:none;font-family:Consolas,monospace;font-size:12px;color:#44586e}
   .field input[type=text],.field textarea{
     flex:1;font:inherit;padding:4px 8px;border:1px solid var(--line);border-radius:3px;background:#fff;
@@ -1534,6 +1543,7 @@
       <span class="sep"></span>
       <button id="btnInsertImg" title="插入图片（也可以直接把图片拖进编辑区）"><img class="ico" src="/editor-icons/fugue/image.png" alt="">插图</button>
       <button id="btnSnark" title="吐槽：在正文里插一句宝可梦说的话"><img class="ico" src="/editor-icons/fugue/balloon-ellipsis.png" alt="">吐槽</button>
+      <button id="btnTags" hidden title="标签：点已有的词就行，不用手打（日记改的是那一天的标签）"><img class="ico" src="/editor-icons/fugue/box-label.png" alt="">标签</button>
       <button id="btnInsertDay" title="插入某一天的锚点段落" hidden><img class="ico" src="/editor-icons/fugue/calendar.png" alt="">插入日期</button>
       <button id="btnToggleDraft" hidden><img class="ico" src="/editor-icons/fugue/pin.png" alt=""><span id="btnDraftText">设为草稿</span></button>
       <button id="btnSave" class="primary" disabled title="Ctrl+S"><img class="ico" src="/editor-icons/fugue/disk.png" alt="">保存</button>
@@ -1968,6 +1978,8 @@ async function openFile(p) {
     $('#btnInsertDay').hidden = !/^content\/niki\/niki_\d{6}\.md$/.test(p);
     const showDraft = /\.md$/.test(p);
     $('#btnToggleDraft').hidden = !showDraft;
+    // 日记也显示：它改的是 data/filoblog_days.toml 里那一天的标签
+    $('#btnTags').hidden = !showDraft;
     if (showDraft) {
       const draft = isDraft(d.text);
       $('#btnDraftText').textContent = draft ? '草稿中 → 点此发布' : '设为草稿';
@@ -5807,6 +5819,9 @@ $('#btnInsertDay').addEventListener('click', () => {
   toast('锚点已插入。写完保存就行，日记页和导航页的日历会自动多出这一天', 'ok');
 });
 
+/* ---------- 标签 ---------- */
+$('#btnTags').addEventListener('click', () => { openTagDialog(); });
+
 /* ---------- 草稿开关 ---------- */
 $('#btnToggleDraft').addEventListener('click', async () => {
   if (!CUR) return;
@@ -5865,6 +5880,163 @@ function modal({ title, fields, okText = '确定', bind }) {
     const first = $('#mBody input[type=text]');
     if (first) { first.focus(); first.select(); }
   });
+}
+
+/* ---------- 标签 ---------- */
+/* 站里有两套标签：
+     · 文章 / 小记 → front matter 的 tags: ["..."]
+     · 日记 → data/filoblog_days.toml 里「某一天 = [...]」
+   以前两处都得手打，词又记不全。这里把两处用过的词都读出来，做成可点的。 */
+
+function fmBlock(text) {
+  const m = String(text || '').match(/^---\r?\n[\s\S]*?\r?\n---/);
+  return m ? m[0] : null;
+}
+
+function tagsFromFm(fm) {
+  const m = String(fm || '').match(/^tags\s*:\s*\[(.*?)\]\s*$/m);
+  if (!m) return [];
+  return [...m[1].matchAll(/"([^"]*)"|'([^']*)'|([^,\s][^,]*)/g)]
+    .map((x) => (x[1] !== undefined ? x[1] : x[2] !== undefined ? x[2] : x[3]).trim())
+    .filter(Boolean);
+}
+
+function chipHTML(t, n, on) {
+  return '<button type="button" class="tagchip' + (on ? ' on' : '') + '" data-t="' + esc(t) + '">'
+    + esc(t) + (n ? '<i>' + n + '</i>' : '') + '</button>';
+}
+
+function tagPickHTML(all, picked) {
+  return '<div class="tagpick" id="tagPick">'
+    + all.map((o) => chipHTML(o.t, o.n, picked.has(o.t))).join('')
+    + '</div>';
+}
+
+/** 点一下选中／取消，回车把新词加进来。改的就是传进来的 picked */
+function wireTagPick(picked) {
+  const box = $('#tagPick');
+  box.addEventListener('click', (e) => {
+    const b = e.target.closest('.tagchip');
+    if (!b) return;
+    const t = b.dataset.t;
+    if (picked.has(t)) picked.delete(t); else picked.add(t);
+    b.classList.toggle('on');
+  });
+  $('#tagNew').addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter') return;
+    e.preventDefault();
+    const t = $('#tagNew').value.trim();
+    if (!t) return;
+    picked.add(t);
+    const hit = [...box.children].find((el) => el.dataset.t === t);
+    if (hit) hit.classList.add('on');
+    else box.insertAdjacentHTML('beforeend', chipHTML(t, 0, true));
+    $('#tagNew').value = '';
+  });
+}
+
+/** 保存成功后只把 front matter 换掉，正文里还没存的改动留着 */
+async function reloadFrontMatter() {
+  const cur = $('#editor').value;
+  const oldFM = fmBlock(cur);
+  const d = await apiGet('/api/file?p=' + encodeURIComponent(CUR));
+  const newFM = fmBlock(d.text);
+  if (!oldFM || !newFM) return;
+  $('#editor').value = newFM + cur.slice(oldFM.length);
+}
+
+async function openTagDialog() {
+  if (!CUR) return;
+  let d;
+  try {
+    d = await apiGet('/api/tags');
+  } catch (e) {
+    toast('读标签失败：' + e.message, 'err');
+    return;
+  }
+  const all = d.all || [];
+  const m = CUR.match(/niki_(\d{4})(\d{2})\.md$/);
+  if (m) openDayTags(all, d.days || {}, m[1], +m[2]);
+  else openFileTags(all);
+}
+
+function openFileTags(all) {
+  const picked = new Set(tagsFromFm(fmBlock($('#editor').value) || ''));
+  $('#mTitle').textContent = '标签 — ' + CUR.split('/').pop();
+  $('#mBody').innerHTML =
+    '<div class="field col"><label>已有标签</label>' + tagPickHTML(all, picked)
+    + '<span class="cmt">点一下选中／取消。没找到想要的就先在下面加，再加进去。</span></div>'
+    + '<div class="field col"><label>新标签</label>'
+    + '<input type="text" id="tagNew" placeholder="输入后按回车加到上面"></div>';
+  $('#modal').hidden = false;
+  wireTagPick(picked);
+  $('#mCancel').onclick = () => { $('#modal').hidden = true; };
+  $('#mOk').onclick = async () => {
+    const tags = [...picked].slice(0, 8);
+    try {
+      await apiPost('/api/tags', { p: CUR, tags });
+      await reloadFrontMatter();
+      $('#modal').hidden = true;
+      toast(tags.length ? '标签：' + tags.join(' / ') : '标签已清空', 'ok');
+    } catch (e) {
+      toast('保存失败：' + e.message, 'err');
+    }
+  };
+}
+
+function openDayTags(all, days, y, mo) {
+  const p2 = (n) => String(n).padStart(2, '0');
+  const last = new Date(+y, mo, 0).getDate();
+  const prefix = y + '-' + p2(mo) + '-';
+  const t0 = todayLocalStr();
+  let day = t0.slice(0, 7) === y + '-' + p2(mo) ? +t0.slice(8, 10) : 1;
+  const picked = new Set(days[prefix + p2(day)] || []);
+
+  const opts = [];
+  for (let i = 1; i <= last; i++) {
+    const has = (days[prefix + p2(i)] || []).join('・');
+    opts.push('<option value="' + i + '"' + (i === day ? ' selected' : '') + '>'
+      + (+mo) + '月' + i + '日' + (has ? '｜' + esc(has) : '') + '</option>');
+  }
+
+  const chipsFor = (set) => all.map((o) => chipHTML(o.t, o.n, set.has(o.t))).join('')
+    + [...set].filter((t) => !all.some((o) => o.t === t)).map((t) => chipHTML(t, 0, true)).join('');
+
+  $('#mTitle').textContent = '标签 — ' + (+y) + '年' + (+mo) + '月（按天改）';
+  $('#mBody').innerHTML =
+    '<div class="field col"><label>哪一天</label>'
+    + '<select id="daySel">' + opts.join('') + '</select>'
+    + '<span class="cmt">日记的标签是按天记的，存在 data/filoblog_days.toml。下拉里带「｜」的是那天现在有的。</span></div>'
+    + '<div class="field col"><label>这一天的标签</label>'
+    + '<div class="tagpick" id="tagPick">' + chipsFor(picked) + '</div>'
+    + '<span class="cmt">一个都不选 = 这天只算「日记」。</span></div>'
+    + '<div class="field col"><label>新标签</label>'
+    + '<input type="text" id="tagNew" placeholder="输入后按回车加到上面"></div>';
+  $('#modal').hidden = false;
+  wireTagPick(picked);
+
+  $('#daySel').addEventListener('change', (e) => {
+    day = +e.target.value;
+    picked.clear();
+    (days[prefix + p2(day)] || []).forEach((t) => picked.add(t));
+    $('#tagPick').innerHTML = chipsFor(picked);
+  });
+
+  $('#mCancel').onclick = () => { $('#modal').hidden = true; };
+  $('#mOk').onclick = async () => {
+    const date = prefix + p2(day);
+    const tags = [...picked].slice(0, 6);
+    try {
+      await apiPost('/api/daytags', { date, tags });
+      days[date] = tags;
+      $('#modal').hidden = true;
+      toast(tags.length
+        ? (+mo) + '月' + day + '日 → ' + tags.join(' / ')
+        : (+mo) + '月' + day + '日 → 已清空（只算「日记」）', 'ok');
+    } catch (e) {
+      toast('保存失败：' + e.message, 'err');
+    }
+  };
 }
 
 /* ---------- 新建页面 ---------- */
