@@ -1,11 +1,15 @@
 {{/* 一条日记 / 小记。有标题才显示标题那一行。
-     日期优先取 params.d（适配器造的页没有 .Date），没有再用 .Date。 */}}
+     日期优先取 params.d（适配器造的页没有 .Date），没有再用 .Date。
+     时分两处来源：日记在 params.time（data/filoblog_times.toml），
+     小记直接用自己的 date —— 那边是带时刻的完整时间。*/}}
 {{ $d := .Date }}{{ with .Params.d }}{{ $d = time . }}{{ end }}
+{{ $hm := .Params.time | default "" }}
+{{ if and (not $hm) (ne ($d.Format "15:04") "00:00") }}{{ $hm = $d.Format "15:04" }}{{ end }}
 <div class="post">
-  <div class="post-top">{{ $d.Format "2006年 01月 02日" }}</div>
+  <div class="post-top">{{ $d.Format "2006年 01月 02日" }}{{ with $hm }}&nbsp;{{ . }}{{ end }}</div>
   <div class="post-body">
     {{ with .Title }}<div class="post-head"><h2 class="post-ttl"><a href="{{ $.RelPermalink }}">{{ . }}</a></h2></div>{{ end }}
     <div class="post-sub">{{ .Content }}</div>
-    <div class="post-tail"># by {{ site.Params.authorName }} | {{ $d.Format "2006-01-02" }}{{ with .Params.tags }} | <span class="tag">{{ delimit . "・" }}</span>{{ end }}</div>
+    <div class="post-tail"># by {{ site.Params.authorName }} | {{ $d.Format "2006-01-02" }}{{ with $hm }} {{ . }}{{ end }}{{ with .Params.tags }} | <span class="tag">{{ delimit . "・" }}</span>{{ end }}</div>
   </div>
 </div>

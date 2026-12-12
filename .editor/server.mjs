@@ -950,6 +950,39 @@ function writeDayTags(text, date, tags) {
   return /\n$/.test(String(text)) ? out.replace(/\n*$/, '') + '\n' : out;
 }
 
+
+/* ------------------------------------------------------------
+   日记的「时分」：data/filoblog_times.toml，日期 → "HH:MM"
+   ------------------------------------------------------------ */
+const DAY_TIMES_FILE = 'data/filoblog_times.toml';
+const DAY_TIME_LINE = /^"([0-9]{4}-[0-9]{2}-[0-9]{2})"\s*=\s*"([^"]*)"/;
+
+function parseDayTimes(text) {
+  const out = {};
+  for (const line of String(text || '').split(/\r?\n/)) {
+    const m = line.match(DAY_TIME_LINE);
+    if (m) out[m[1]] = m[2];
+  }
+  return out;
+}
+
+/** 写回某一天的时分；空值 = 删掉这一行（页面就只显示日期） */
+function writeDayTimes(text, date, hhmm) {
+  const comments = [];
+  const entries = new Map();
+  let seen = false;
+  for (const line of String(text || '').split(/\r?\n/)) {
+    const m = line.match(DAY_TIME_LINE);
+    if (m) { seen = true; entries.set(m[1], m[2]); continue; }
+    if (!seen && (/^\s*#/.test(line) || line.trim() === '')) comments.push(line);
+  }
+  while (comments.length && !comments[comments.length - 1].trim()) comments.pop();
+  if (hhmm) entries.set(date, hhmm);
+  else entries.delete(date);
+  const body = [...entries.keys()].sort().map((k) => '"' + k + '" = "' + entries.get(k) + '"');
+  return comments.concat([''], body).join('\n') + '\n';
+}
+
 /** 从一段 front matter 里读出 tags（只认站里实际在用的行内数组写法） */
 function tagsFromFrontMatter(fmText) {
   const m = String(fmText || '').match(/^tags\s*:\s*\[(.*?)\]\s*$/m);
@@ -2682,12 +2715,14 @@ async function handle(req, res, url) {
     // ② 日记的每日标签
     let days = {};
     try { days = parseDayTags(await readText(DAY_TAGS_FILE)); } catch { /* 文件没了就算了 */ }
+    let times = {};
+    try { times = parseDayTimes(await readText(DAY_TIMES_FILE)); } catch { /* 没有时分文件也正常 */ }
     for (const arr of Object.values(days)) arr.forEach(bump);
     bump('日记');                                     // 没写到的日子默认就是这个
     const all = [...counts.entries()]
       .map(([t, n]) => ({ t, n }))
       .sort((a, b) => b.n - a.n || a.t.localeCompare(b.t, 'zh'));
-    return json(res, 200, { all, days });
+    return json(res, 200, { all, days, times });
   }
 
   if (p === '/api/tags' && req.method === 'POST') {
@@ -2700,13 +2735,24 @@ async function handle(req, res, url) {
   }
 
   if (p === '/api/daytags' && req.method === 'POST') {
-    const { date, tags } = await readBody(req);
+    const { date, tags, time } = await readBody(req);
     if (!/^\d{4}-\d{2}-\d{2}$/.test(String(date || ''))) throw new Error('日期格式不对: ' + date);
     const clean = (Array.isArray(tags) ? tags : [])
       .map((t) => String(t).trim()).filter(Boolean).slice(0, 6);
     const text = await readText(DAY_TAGS_FILE);
     await writeText(DAY_TAGS_FILE, writeDayTags(text, date, clean));
-    return json(res, 200, { ok: true, date, tags: clean });
+
+    let hhmm = null;
+    if (time !== undefined) {
+      hhmm = String(time || '').trim();
+      if (hhmm && !/^([01][0-9]|2[0-3]):[0-5][0-9]$/.test(hhmm)) {
+        throw new Error('时分要写成 HH:MM（比如 23:31），或者留空');
+      }
+      let times = '';
+      try { times = await readText(DAY_TIMES_FILE); } catch { times = ''; }
+      await writeText(DAY_TIMES_FILE, writeDayTimes(times, date, hhmm));
+    }
+    return json(res, 200, { ok: true, date, tags: clean, time: hhmm });
   }
 
   if (p === '/api/new' && req.method === 'POST') {

@@ -46,6 +46,12 @@
           {{- end -}}
         {{- end -}}
 
+        {{- /* 时分：data/filoblog_times.toml 里按日期写；没有就空着，页面上只显示日期 */ -}}
+        {{- $hhmm := "" -}}
+        {{- with hugo.Data.filoblog_times -}}
+          {{- with index . $md }}{{ $hhmm = string . }}{{ end -}}
+        {{- end -}}
+
         {{- $days = $days | append (dict "ym" $ym "mmdd" $mmdd "date" $md "tags" $tags) -}}
 
         {{- $.AddPage (dict
@@ -57,6 +63,7 @@
                           "ym"        $ym
                           "d"         $md
                           "mmdd"      $mmdd
+                          "time"      $hhmm
                           "tags"      $tags
                           "updateLog" false)
               "content" (dict "mediaType" "text/markdown" "value" $body)

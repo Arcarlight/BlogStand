@@ -5962,7 +5962,7 @@ async function openTagDialog() {
   }
   const all = d.all || [];
   const m = CUR.match(/niki_(\d{4})(\d{2})\.md$/);
-  if (m) openDayTags(all, d.days || {}, m[1], +m[2]);
+  if (m) openDayTags(all, d.days || {}, d.times || {}, m[1], +m[2]);
   else openFileTags(all);
 }
 
@@ -5990,7 +5990,7 @@ function openFileTags(all) {
   };
 }
 
-function openDayTags(all, days, y, mo) {
+function openDayTags(all, days, times, y, mo) {
   const p2 = (n) => String(n).padStart(2, '0');
   const last = new Date(+y, mo, 0).getDate();
   const prefix = y + '-' + p2(mo) + '-';
@@ -6013,6 +6013,10 @@ function openDayTags(all, days, y, mo) {
     '<div class="field col"><label>哪一天</label>'
     + '<select id="daySel">' + opts.join('') + '</select>'
     + '<span class="cmt">日记的标签是按天记的，存在 data/filoblog_days.toml。下拉里带「｜」的是那天现在有的。</span></div>'
+    + '<div class="field"><label>时分</label>'
+    + '<input type="text" id="dayTime" placeholder="HH:MM" maxlength="5"'
+    + ' value="' + esc(times[prefix + p2(day)] || '') + '" style="flex:none;width:88px">'
+    + '<span class="cmt">留空就只显示日期。存在 data/filoblog_times.toml。</span></div>'
     + '<div class="field col"><label>这一天的标签</label>'
     + '<div class="tagpick" id="tagPick">' + chipsFor(picked) + '</div>'
     + '<span class="cmt">一个都不选 = 这天只算「日记」。</span></div>'
@@ -6026,19 +6030,22 @@ function openDayTags(all, days, y, mo) {
     picked.clear();
     (days[prefix + p2(day)] || []).forEach((t) => picked.add(t));
     $('#tagPick').innerHTML = chipsFor(picked);
+    $('#dayTime').value = times[prefix + p2(day)] || '';
   });
 
   $('#mCancel').onclick = () => { $('#modal').hidden = true; };
   $('#mOk').onclick = async () => {
     const date = prefix + p2(day);
     const tags = [...picked].slice(0, 6);
+    const hm = ($('#dayTime').value || '').trim();
     try {
-      await apiPost('/api/daytags', { date, tags });
+      await apiPost('/api/daytags', { date, tags, time: hm });
       days[date] = tags;
+      times[date] = hm;
       $('#modal').hidden = true;
-      toast(tags.length
-        ? (+mo) + '月' + day + '日 → ' + tags.join(' / ')
-        : (+mo) + '月' + day + '日 → 已清空（只算「日记」）', 'ok');
+      toast((+mo) + '月' + day + '日 → '
+        + (tags.length ? tags.join(' / ') : '只算「日记」')
+        + (hm ? '　' + hm : ''), 'ok');
     } catch (e) {
       toast('保存失败：' + e.message, 'err');
     }
