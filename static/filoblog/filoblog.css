@@ -398,3 +398,42 @@ body.fb-portal {
 .fbp-page th, .fbp-page td { border: 1px solid #d9dde2; padding: 6px 9px; text-align: left; vertical-align: top; line-height: 1.7; }
 .fbp-page th { background: #f4f7fa; color: #2b4664; width: 148px; font-weight: bold; }
 .fbp-page .meta { font-size: 10px; color: #9aa5b1; }
+
+
+/* ============================================================
+   正文里的特殊文本 —— 编辑器工具栏那几个按钮插的东西
+   主站（assets/css/retro.css）里都有，子站之前一直漏了，
+   所以「心声」在这边只是普通文字（2026-12 站长报的）。
+   ============================================================ */
+
+/* 心声：淡灰。class 名和主站一致，正文两站之间可以直接搬 */
+.post-sub .inner-voice { color: #808080; }
+
+/* 心声的另一种写法（主站 .sp-think，紫色斜体） */
+.post-sub .sp-think { color: #6b5f86; font-style: italic; }
+
+/* 颤抖 */
+.post-sub .sp-tremble {
+  display: inline-block;
+  animation: sp-tremble .085s steps(2) infinite alternate;
+}
+@keyframes sp-tremble {
+  from { transform: translate(0, 0); }
+  to   { transform: translate(1px, -1px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .post-sub .sp-tremble { animation: none; color: #b03010; }
+}
+
+/* 引用块：左边一道竖线 + 淡底，跟着站上的紫色走 */
+.post-sub blockquote {
+  margin: 12px 0;
+  padding: 6px 10px 6px 12px;
+  border-left: 3px solid #C9BFD6;
+  background: #F8F5FA;
+  color: #4A4450;
+  font-style: normal;
+}
+.post-sub blockquote p { margin: 0 0 6px; }
+.post-sub blockquote p:last-child { margin-bottom: 0; }
+
