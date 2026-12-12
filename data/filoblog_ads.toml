@@ -1,10 +1,11 @@
 # filoblog 的假广告位。
-# 图片在 static/filoblog/ad/ 下，尺寸写在文件名里（-468x60.png），模板会自己解析。
+# 图片在 static/filoblog/bnr/ 下，尺寸写在文件名里（-468x60.png），模板会自己解析。
 # 全部做成「不点」的：点了跳到空链接比不点更烦。
+# 目录叫 bnr 不叫 ad —— 叫 ad 的时候被拦截插件整片挡掉了。
 
 # ---- 博客（星虹巢日记站） ----
-blog_top  = "magnezone-police-468x60.png"   # 主栏顶部
-blog_foot = "noivern-air-468x60.png"        # 日记列表之后（赞助商位）
+# 主栏（阅读区）不放广告：站长 2026-12 说过「最顶部不要，阅读区最好也别有」。
+# 只留左栏这两条。
 side_a    = "pelipper-post-180x40.png"      # 侧栏，日历下面
 side_b    = "klefki-locksmith-180x40.png"   # 侧栏，链接之后
 

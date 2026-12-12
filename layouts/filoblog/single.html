@@ -3,7 +3,6 @@
 <div class="post-clap">
   <button class="clap-btn" type="button" data-clap-path="{{ .RelPermalink }}" title="拍一下手">拍手<span class="clap-n">--</span></button>
 </div>
-{{ partial "filoblog-ad.html" (dict "file" hugo.Data.filoblog_ads.blog_foot) }}
 <div class="pager roam">
   {{ with .NextInSection }}<a href="{{ .RelPermalink }}">&lt;&nbsp;前一条</a>{{ end }}
   <a href="{{ "filoblog/" | relURL }}">返回日记站</a>

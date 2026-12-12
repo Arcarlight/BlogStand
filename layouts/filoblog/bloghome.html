@@ -1,9 +1,8 @@
 {{ define "main" }}
 {{ $pages := partial "filoblog-blogpages.html" "hoshi" }}
 {{ $pages = where $pages "Params.noFeed" "!=" true }}
-{{ partial "filoblog-ad.html" (dict "file" hugo.Data.filoblog_ads.blog_top) }}
+{{/* 站长：阅读区里不要广告（2026-12）。广告只留在左栏。 */}}
 {{ $p := .Paginate (partial "filoblog-sorted.html" $pages) 8 }}
 {{ range $p.Pages }}{{ partial "filoblog-entry.html" . }}{{ end }}
 {{ partial "filoblog-pager.html" $p }}
-{{ partial "filoblog-ad.html" (dict "file" hugo.Data.filoblog_ads.blog_foot) }}
 {{ end }}
