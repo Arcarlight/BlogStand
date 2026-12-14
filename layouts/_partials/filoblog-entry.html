@@ -6,7 +6,8 @@
 {{ $hm := .Params.time | default "" }}
 {{ if and (not $hm) (ne ($d.Format "15:04") "00:00") }}{{ $hm = $d.Format "15:04" }}{{ end }}
 <div class="post">
-  <div class="post-top">{{ $d.Format "2006年 01月 02日" }}{{ with $hm }}&nbsp;{{ . }}{{ end }}</div>
+  {{/* 顶上这条只写日期；时分放右下角的 post-tail（站长要的：标题行别太挤） */}}
+  <div class="post-top">{{ $d.Format "2006年 01月 02日" }}</div>
   <div class="post-body">
     {{ with .Title }}<div class="post-head"><h2 class="post-ttl"><a href="{{ $.RelPermalink }}">{{ . }}</a></h2></div>{{ end }}
     <div class="post-sub">{{ .Content }}</div>
