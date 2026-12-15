@@ -459,3 +459,10 @@
   cat = "websiteuse"
   date = "2026-12-08"
   desc = "恭喜恭喜～～"
+
+[[items]]
+  title = "🦔🔥一家"
+  file = "FireFamily.PNG"
+  cat = "pkmn"
+  date = "2026-12-16"
+  desc = "不要站起来好吗"
