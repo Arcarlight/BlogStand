@@ -35,6 +35,13 @@
         {{- $hasDay = true -}}
         {{- $dd := substr $mmdd 2 2 -}}
         {{- $md := printf "%s-%s-%s" $year (substr $mmdd 0 2) $dd -}}
+        {{- /* 一天可选的标题：写在日期 span 后面，<h2><span id="1204">12月 4日</span> 标题</h2>。
+               没写就空着，页面上就不出标题那一行。 */ -}}
+        {{- $ttl := "" -}}
+        {{- if in $seg "</span>" -}}
+          {{- $ttl = replaceRE `(?s)^.*?id="\d{4}"[^>]*>.*?</span>(.*?)</h2>.*$` "$1" $seg -}}
+          {{- $ttl = strings.TrimSpace (replaceRE `<[^>]+>` "" $ttl) -}}
+        {{- end -}}
         {{- $body := replaceRE `(?s)^.*?</h2>` "" $seg -}}
         {{- /* 日记里每天后面跟着一条 <hr /> 当分隔线；切成单日之后它就成了多余的尾巴 */ -}}
         {{- $body = replaceRE `(?s)\s*<hr\s*/?>\s*$` "" $body -}}
@@ -54,7 +61,7 @@
 
         {{- $days = $days | append (dict "ym" $ym "mmdd" $mmdd "date" $md "tags" $tags) -}}
 
-        {{- $.AddPage (dict
+        {{- $page := dict
               "path"    (printf "hoshi/d/%s%s" $year $mmdd)
               "date"    (time $md)
               "params"  (dict
@@ -66,8 +73,9 @@
                           "time"      $hhmm
                           "tags"      $tags
                           "updateLog" false)
-              "content" (dict "mediaType" "text/markdown" "value" $body)
-        ) -}}
+              "content" (dict "mediaType" "text/markdown" "value" $body) -}}
+        {{- if $ttl }}{{ $page = merge $page (dict "title" $ttl) }}{{ end -}}
+        {{- $.AddPage $page -}}
       {{- end -}}
     {{- end -}}
 

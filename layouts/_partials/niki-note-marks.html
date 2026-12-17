@@ -41,7 +41,8 @@
         {{- /* ① 有日记：日期后面加一个标记，多篇写篇数 */ -}}
         {{- $mark := "小记有" -}}
         {{- if gt (len $day) 1 }}{{ $mark = printf "小记有 %d 篇" (len $day) }}{{ end -}}
-        {{- $c = replaceRE (printf `(<span id="%s">[^<]*</span>)</h2>` $mmdd) (printf `$1 ※<a class="fb-note-mark" href="%s">%s</a>※</h2>` $first.RelPermalink $mark) $c -}}
+        {{- /* 日期 span 后面可能还跟着一天的标题，所以 `[^<]*` 要留着 */ -}}
+        {{- $c = replaceRE (printf `(<span id="%s">[^<]*</span>[^<]*)</h2>` $mmdd) (printf `$1 ※<a class="fb-note-mark" href="%s">%s</a>※</h2>` $first.RelPermalink $mark) $c -}}
       {{- else -}}
         {{- /* ② 没日记：一个日期标题，下面每篇小记各一块、各带标题 */ -}}
         {{- $inner := "" -}}
@@ -68,7 +69,7 @@
           {{- if gt . $mmdd -}}{{ if or (eq $target "") (lt . $target) }}{{ $target = . }}{{ end }}{{- end -}}
         {{- end -}}
         {{- if $target -}}
-          {{- $h := index (findRE (printf `<h2[^>]*><span id="%s">[^<]*</span></h2>` $target) $c 1) 0 -}}
+          {{- $h := index (findRE (printf `<h2[^>]*><span id="%s">[^<]*</span>[^<]*</h2>` $target) $c 1) 0 -}}
           {{- $c = replace $c $h (printf "%s%s" $block $h) -}}
         {{- else -}}
           {{- $c = printf "%s\n%s" $c $block -}}

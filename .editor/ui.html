@@ -5821,7 +5821,11 @@ $('#btnInsertDay').addEventListener('click', () => {
   const n = parseInt(day, 10);
   if (!(n >= 1 && n <= 31)) { toast('日期不对', 'err'); return; }
   const dd = String(n).padStart(2, '0');
-  insertText(`\n<h2><span id="${mm}${dd}">${mi}月 ${n}日</span></h2>\n\n`);
+  // 标题可留空：留空就只显示日期（老规矩），写了才在日期后面出现
+  const ttl = prompt('这一天的标题（可以留空）', '');
+  if (ttl === null) return;
+  const titlePart = ttl.trim() ? ' ' + esc(ttl.trim()) : '';
+  insertText(`\n<h2><span id="${mm}${dd}">${mi}月 ${n}日</span>${titlePart}</h2>\n\n`);
   toast('锚点已插入。写完保存就行，日记页和导航页的日历会自动多出这一天', 'ok');
 });
 
