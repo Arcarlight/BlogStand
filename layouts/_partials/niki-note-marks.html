@@ -1,6 +1,7 @@
 {{- /* 日记页里处理「小记」：
-       ① 那天有日记 → 在日期后面挂一个 ※小记有※ 的跳转；
-       ② 那天没日记、只有小记 → 把小记整段插进那个日期下面，按日期排好。
+       ① 那天有日记 → 在日期后面挂一个 ※小记有※ 的跳转（有多篇就写篇数）；
+       ② 那天没日记、只有小记 → 一天只出一个日期标题，下面把每篇小记按时间排开，
+          各自带一行标题。（同一天多篇小记不再把日期标题重复一遍。）
        小记在 content/filoblog/hoshi/notes/，front matter 带 note: true。 */ -}}
 {{- $c := .Content -}}
 {{- $base := "" -}}
@@ -15,44 +16,63 @@
     {{- $diary = $diary | append (replaceRE `[^0-9]` "" .) -}}
   {{- end -}}
 
-  {{- /* 这个月的小记，按日期升序 */ -}}
+  {{- /* 这个月的小记，按时间升序 */ -}}
   {{- $notes := slice -}}
   {{- range where site.RegularPages "Params.note" true -}}
     {{- if eq (.Date.Format "200601") $ym }}{{ $notes = $notes | append . }}{{ end -}}
   {{- end -}}
   {{- $notes = sort $notes "Date" "asc" -}}
 
+  {{- /* 同一天可能有多篇小记，先按天归拢，一天只处理一次 */ -}}
+  {{- $done := slice -}}
   {{- range $notes -}}
-    {{- $d := .Date -}}
-    {{- $mmdd := $d.Format "0102" -}}
-    {{- $url := .RelPermalink -}}
-    {{- $title := .Title -}}
+    {{- $mmdd := .Date.Format "0102" -}}
+    {{- if not (in $done $mmdd) -}}
+      {{- $done = $done | append $mmdd -}}
 
-    {{- if in $diary $mmdd -}}
-      {{- /* ① 有日记：只在日期后面加标记 */ -}}
-      {{- $c = replaceRE (printf `(<span id="%s">[^<]*</span>)</h2>` $mmdd) (printf `$1 ※<a class="fb-note-mark" href="%s">小记有</a>※</h2>` $url) $c -}}
-    {{- else -}}
-      {{- /* ② 没日记：把整段小记插到这个日期该在的位置 */ -}}
-      {{- $label := printf "%d月 %d日" $d.Month $d.Day -}}
-      {{- $head := "" -}}
-      {{- $body := "" -}}
-      {{- if $title -}}
-        {{- $body = printf "<div class=\"day-note-h\">※ <a href=\"%s\">小记</a>：<b>%s</b></div>" $url $title -}}
-      {{- else -}}
-        {{- $body = printf "<div class=\"day-note-h\">※ <a href=\"%s\">小记</a></div>" $url -}}
+      {{- $day := slice -}}
+      {{- range $notes -}}
+        {{- if eq (.Date.Format "0102") $mmdd }}{{ $day = $day | append . }}{{ end -}}
       {{- end -}}
-      {{- $block := printf "<h2><span id=\"%s\">%s</span></h2>\n<div class=\"day-note\">%s\n%s\n</div>\n" $mmdd $label $body .Content -}}
+      {{- $first := index $day 0 -}}
+      {{- $label := printf "%d月 %d日" $first.Date.Month $first.Date.Day -}}
 
-      {{- /* 找「下一个有日记的日子」，插在它前面；没有就接在页面末尾 */ -}}
-      {{- $target := "" -}}
-      {{- range $diary -}}
-        {{- if gt . $mmdd -}}{{ if or (eq $target "") (lt . $target) }}{{ $target = . }}{{ end }}{{- end -}}
-      {{- end -}}
-      {{- if $target -}}
-        {{- $h := index (findRE (printf `<h2[^>]*><span id="%s">[^<]*</span></h2>` $target) $c 1) 0 -}}
-        {{- $c = replace $c $h (printf "%s%s" $block $h) -}}
+      {{- if in $diary $mmdd -}}
+        {{- /* ① 有日记：日期后面加一个标记，多篇写篇数 */ -}}
+        {{- $mark := "小记有" -}}
+        {{- if gt (len $day) 1 }}{{ $mark = printf "小记有 %d 篇" (len $day) }}{{ end -}}
+        {{- $c = replaceRE (printf `(<span id="%s">[^<]*</span>)</h2>` $mmdd) (printf `$1 ※<a class="fb-note-mark" href="%s">%s</a>※</h2>` $first.RelPermalink $mark) $c -}}
       {{- else -}}
-        {{- $c = printf "%s\n%s" $c $block -}}
+        {{- /* ② 没日记：一个日期标题，下面每篇小记各一块、各带标题 */ -}}
+        {{- $inner := "" -}}
+        {{- range $day -}}
+          {{- $t := .Title -}}
+          {{- if $t -}}
+            {{- $inner = printf `%s<div class="day-note"><div class="day-note-h">※ <a href="%s">小记</a>：<b>%s</b></div>
+%s
+</div>
+` $inner .RelPermalink $t .Content -}}
+          {{- else -}}
+            {{- $inner = printf `%s<div class="day-note"><div class="day-note-h">※ <a href="%s">小记</a></div>
+%s
+</div>
+` $inner .RelPermalink .Content -}}
+          {{- end -}}
+        {{- end -}}
+        {{- $block := printf "<h2><span id=\"%s\">%s</span></h2>" $mmdd $label -}}
+        {{- $block = printf "%s\n%s" $block $inner -}}
+
+        {{- /* 找「下一个有日记的日子」，插在它前面；没有就接在页面末尾 */ -}}
+        {{- $target := "" -}}
+        {{- range $diary -}}
+          {{- if gt . $mmdd -}}{{ if or (eq $target "") (lt . $target) }}{{ $target = . }}{{ end }}{{- end -}}
+        {{- end -}}
+        {{- if $target -}}
+          {{- $h := index (findRE (printf `<h2[^>]*><span id="%s">[^<]*</span></h2>` $target) $c 1) 0 -}}
+          {{- $c = replace $c $h (printf "%s%s" $block $h) -}}
+        {{- else -}}
+          {{- $c = printf "%s\n%s" $c $block -}}
+        {{- end -}}
       {{- end -}}
     {{- end -}}
   {{- end -}}
